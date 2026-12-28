@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barrière de parking | Khawla Gueddouri</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<title>Barrière de parking | Atelier de khulla</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#22304a;--cream:#fff8ea;--coral:#ff6b57;--sun:#ffc93c;--teal:#12a594;--t:'Baloo 2',system-ui,sans-serif}
+:root{--ink:#22304a;--cream:#fff8ea;--coral:#ff6b57;--sun:#ffc93c;--teal:#12a594;--t:'Anton',system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream) radial-gradient(#e8ddc4 1.4px,transparent 1.6px) 0 0/24px 24px;color:var(--ink);font:17px/1.65 Nunito,system-ui,sans-serif}
+body{margin:0;background:var(--cream) radial-gradient(#e8ddc4 1.4px,transparent 1.6px) 0 0/24px 24px;color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
 .wrap{width:min(1060px,100% - 32px);margin:auto}
 h1,h2,h3{font-family:var(--t);line-height:1.15;margin:0 0 12px}
 h1{font-size:clamp(2.6rem,7vw,5rem)}h2{font-size:clamp(2rem,4.5vw,3rem)}
 section{padding:72px 0}
 nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding:18px 0;font-weight:700}
 a{color:inherit}nav a{text-decoration:none;margin-right:14px}
-button,.btn{font:700 1rem Nunito,system-ui,sans-serif;color:var(--ink);background:var(--sun);border:2.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button,.btn{font:700 1rem Inter,system-ui,sans-serif;color:var(--ink);background:var(--sun);border:2.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
 button:active,.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;min-height:78vh;padding:30px 0}
@@ -52,9 +52,36 @@ input[type=range]{width:75%;accent-color:var(--coral)}
 #txt{min-height:3.4em;font-weight:700;font-size:1.15rem}
 pre{background:#22304a;color:#fff8ea;padding:16px;border-radius:14px;overflow-x:auto;font-size:.85rem}
 .sheet{margin-top:28px}
+
+/* Atelier de khulla — thème Robotique · IoT · IA */
+:root{--ink:#eaf6ff;--cream:#030712;--coral:#a78bfa;--sun:#22d3ee;--teal:#34d399;--t:'Anton',Impact,sans-serif;--night:#030712;--panel:#071426;--panel2:#0b1d33;--cyan:#22d3ee;--violet:#a78bfa;--mint:#34d399;--line:#164e63}
+body{background:var(--night) radial-gradient(circle at 15% 0%,rgba(34,211,238,.18),transparent 34rem),radial-gradient(circle at 90% 12%,rgba(167,139,250,.16),transparent 30rem),linear-gradient(rgba(34,211,238,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.055) 1px,transparent 1px);background-size:auto,auto,34px 34px,34px 34px;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:var(--t);letter-spacing:.015em;text-transform:uppercase}
+h1{font-size:clamp(3rem,9vw,6.5rem);line-height:.95;color:#f8fdff;text-shadow:0 0 28px rgba(34,211,238,.28)}
+h2{color:var(--cyan)}h3{color:var(--violet)}
+a{color:var(--cyan)}a:hover{color:var(--mint)}
+button,.btn{font-family:Inter,system-ui,sans-serif;color:#02131f;background:linear-gradient(135deg,var(--cyan),#67e8f9);border:2px solid var(--cyan);border-radius:999px;box-shadow:0 0 0 1px rgba(34,211,238,.25),0 10px 28px rgba(34,211,238,.18)}
+button:active,.btn:active{transform:translateY(2px);box-shadow:0 4px 16px rgba(34,211,238,.2)}
+button:disabled{opacity:.42;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.note{background:rgba(52,211,153,.14);color:var(--mint);border:1px solid var(--mint);border-radius:999px;box-shadow:0 0 24px rgba(52,211,153,.18);transform:none;text-transform:uppercase;letter-spacing:.08em}
+body.off{background-color:#01040d;color:#eaf6ff}body.off .note{color:var(--mint)}
+.card,.sheet{background:linear-gradient(160deg,rgba(11,29,51,.96),rgba(7,20,38,.96));color:var(--ink);border:1.5px solid var(--line);border-radius:24px;box-shadow:0 22px 55px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06)}
+.play{background:#04101f}.msg{color:var(--mint)}.k{border-left-color:var(--violet)}.tech{color:#a8c7dd;opacity:1}
+.sign{background:#0b1d33;color:#fff}.alarm{background:rgba(167,139,250,.28)}
+input[type=range]{accent-color:var(--violet)}
+.path{border-left-color:var(--mint)}.path li::before{background:var(--cyan);border-color:var(--night);box-shadow:0 0 18px rgba(34,211,238,.55)}
+.chips span{background:rgba(34,211,238,.1);border:1.5px solid var(--cyan);color:#dff8ff}
+.menu button,.cases button{background:#0b1d33;color:#eaf6ff;border-color:var(--line);box-shadow:none}
+.menu button[aria-pressed=true],.cases button[aria-pressed=true]{background:linear-gradient(135deg,var(--violet),var(--cyan));color:#06121f;border-color:transparent}
+#scene{border:1.5px solid var(--cyan);box-shadow:0 0 34px rgba(34,211,238,.16);background:#04101f}
+.chain li{border-color:var(--line);background:rgba(11,29,51,.72);color:#dff8ff}
+.chain li.on{background:rgba(52,211,153,.2);border-color:var(--mint)}.chain li.now{background:rgba(167,139,250,.34);border-color:var(--violet);color:#fff}
+pre{background:#020617;color:#a5f3fc;border:1px solid var(--line)}
+@media(max-width:760px){body{font-size:16px}.card,.sheet{padding:18px;border-radius:20px}button,.btn{padding:10px 14px}h1{font-size:clamp(2.7rem,15vw,4.6rem)}}
 </style></head>
 <body><main class="wrap" style="padding:30px 0 60px">
-<p><a href="../index.html#parking">← Retour à l'atelier</a></p>
+<p><a href="../index.html#parking">← Retour à Atelier de khulla</a></p>
 <h1>🅿️ Barrière de parking</h1><p class="tech">Arduino Uno</p><p class="k">Ouverture à la détection, fermeture temporisée</p>
 <p><a class="btn" href="../index.html#parking">▶ Essayer les cas</a> <a class="btn" id="gh" target="_blank" rel="noopener" hidden>Code sur GitHub ↗</a></p>
 <div class="card"><h2 style="font-size:1.5rem;margin-top:28px">Le contexte</h2><p>Ouvrir une barrière à la main fait perdre du temps à l&#x27;entrée d&#x27;un parking.</p><h2 style="font-size:1.5rem;margin-top:28px">L'objectif</h2><p>Ouvrir automatiquement à l&#x27;arrivée d&#x27;un véhicule, puis refermer.</p><h2 style="font-size:1.5rem;margin-top:28px">Comment ça fonctionne</h2><p>Un capteur détecte le véhicule, la barrière s&#x27;ouvre, puis se referme après une temporisation.</p><h2 style="font-size:1.5rem;margin-top:28px">Les outils</h2><p>Arduino Uno.</p><h2 style="font-size:1.5rem;margin-top:28px">Limites et pistes</h2><p>La fermeture doit tenir compte d&#x27;un véhicule encore présent sous la barrière.</p></div>
