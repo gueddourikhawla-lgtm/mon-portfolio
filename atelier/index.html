@@ -126,6 +126,10 @@ pre{box-shadow:inset 0 0 0 1px rgba(34,211,238,.12)!important}
 ::marker{color:#34d399!important}
 ::selection{background:#22d3ee!important;color:#02131f!important}
 @media(max-width:760px){body{font-size:16.5px!important;line-height:1.72!important}}
+/* Écriture blanche un peu grasse — demande khulla */
+body,p,li,dd,dt,td,th,figcaption,small,label{font-weight:600!important;color:#ffffff!important}
+.card p,.sheet p,.card li,.sheet li,#desc p,#txt{color:#ffffff!important;font-weight:600!important}
+.case-steps{display:grid;gap:18px;margin-top:18px}.case-step{background:#0b1d33;border:1.5px solid #1e5f7a;border-radius:18px;padding:18px}.case-step h4{margin:0 0 8px}.case-step ol{margin:0;padding-left:24px}
 </style>
 </head>
 <body>
@@ -137,17 +141,17 @@ pre{box-shadow:inset 0 0 0 1px rgba(34,211,238,.12)!important}
 <main>
 <article class="card" style="margin-top:28px">
 <h2 id="name"></h2><p class="tech" id="meta"></p><p class="k" id="res"></p>
-<p><a class="btn" id="page">Page détaillée →</a> <a class="btn" id="gh" target="_blank" rel="noopener" hidden>Code sur GitHub ↗</a></p><div id="desc"></div><h3>1. Essayez un cas</h3><div class="cases" id="cases"></div>
+<p><a class="btn" id="gh" target="_blank" rel="noopener" hidden>Code sur GitHub ↗</a></p><div id="desc"></div><h3>1. Essayez un cas</h3><div class="cases" id="cases"></div>
 <canvas id="scene" width="800" height="420" role="img" aria-label="Scène animée du cas choisi"></canvas>
 <ol class="chain" id="chain"></ol>
 <p id="txt" aria-live="polite"></p>
 <div class="ctrl"><button type="button" id="prev">← Précédent</button><button type="button" id="next">Étape suivante →</button><button type="button" id="auto">▶ Tout jouer</button></div>
+<h3>Les cas, étape par étape</h3><div id="caseSteps" class="case-steps"></div>
 <p class="tech">Simulation illustrative : elle explique le principe et ne fait pas tourner le projet réel. Les points « À prévoir » sont des pistes d'amélioration.</p>
 </article>
 <div class="sheet"><h3>2. Comment le refaire</h3><ol id="how"></ol>
 <h3>Un extrait pour comprendre</h3><p class="tech">Exemple simplifié, à adapter : ce n'est pas le code du projet.</p><pre><code id="code"></code></pre></div>
-<section><div class="card"><h3>Mes sites qui expliquent</h3><p><a href="https://hub-rl.vercel.app" target="_blank" rel="noopener">Les concepts du machine learning ↗</a><br><a href="https://hub-sma.vercel.app" target="_blank" rel="noopener">Les systèmes multi-agents ↗</a></p></div>
-<p style="text-align:center;margin-top:36px"><a class="btn" href="mailto:gueddourikhawla@gmail.com">M'écrire</a> <a class="btn" href="https://www.linkedin.com/in/khawla-gueddouri-365893252/" target="_blank" rel="noopener">LinkedIn</a></p></section>
+<section><p style="text-align:center;margin-top:36px"><a class="btn" href="mailto:gueddourikhawla@gmail.com">M'écrire</a> <a class="btn" href="https://www.linkedin.com/in/khawla-gueddouri-365893252/" target="_blank" rel="noopener">LinkedIn</a></p></section>
 </main>
 </div>
 <script src="depots.js"></script>
@@ -285,9 +289,10 @@ function pick(i){
   pr.chain.forEach(t=>el('li',t,$('chain')));
   pr.how.forEach(t=>el('li',t,$('how')));
   const k=SLUGS[i],u=(window.DEPOTS||{})[k];
-  $('page').href='projets/'+k+'.html';$('gh').hidden=!u;if(u)$('gh').href=u;
+  $('gh').hidden=!u;if(u)$('gh').href=u;
   $('desc').textContent='';
   DESC[i].forEach((d,j)=>{el('h4',LABELS[j],$('desc'));el('p',d,$('desc'));});
+  $('caseSteps').textContent='';pr.cases.forEach(k=>{const box=el('div','',$('caseSteps'));box.className='case-step';el('h4',k.n,box);const ol=el('ol','',box);k.s.forEach(st=>el('li',st.t,ol));});
   pickCase(0);
 }
 P.forEach((pr,i)=>{const b=el('button',pr.i+' '+pr.n,$('menu'));b.type='button';b.onclick=()=>pick(i);});
