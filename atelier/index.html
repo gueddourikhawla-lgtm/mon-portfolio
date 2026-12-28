@@ -141,7 +141,7 @@ body,p,li,dd,dt,td,th,figcaption,small,label{font-weight:600!important;color:#ff
 <main>
 <article class="card" style="margin-top:28px">
 <h2 id="name"></h2><p class="tech" id="meta"></p><p class="k" id="res"></p>
-<p><a class="btn" id="gh" target="_blank" rel="noopener" hidden>Code sur GitHub ↗</a></p><div id="desc"></div><h3>1. Essayez un cas</h3><div class="cases" id="cases"></div>
+<div id="desc"></div><h3>1. Essayez un cas</h3><div class="cases" id="cases"></div>
 <canvas id="scene" width="800" height="420" role="img" aria-label="Scène animée du cas choisi"></canvas>
 <ol class="chain" id="chain"></ol>
 <p id="txt" aria-live="polite"></p>
@@ -288,8 +288,6 @@ function pick(i){
   pr.cases.forEach((k,j)=>el('button',k.n,$('cases')).onclick=()=>pickCase(j));
   pr.chain.forEach(t=>el('li',t,$('chain')));
   pr.how.forEach(t=>el('li',t,$('how')));
-  const k=SLUGS[i],u=(window.DEPOTS||{})[k];
-  $('gh').hidden=!u;if(u)$('gh').href=u;
   $('desc').textContent='';
   DESC[i].forEach((d,j)=>{el('h4',LABELS[j],$('desc'));el('p',d,$('desc'));});
   $('caseSteps').textContent='';pr.cases.forEach(k=>{const box=el('div','',$('caseSteps'));box.className='case-step';el('h4',k.n,box);const ol=el('ol','',box);k.s.forEach(st=>el('li',st.t,ol));});
