@@ -1,646 +1,1259 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050b16">
+<link rel="icon" href="data:,">
+<title>Khawla Gueddouri — Portfolio Robotique · IA · IoT</title>
+<meta name="description" content="Portfolio de Khawla Gueddouri, élève ingénieure en Robotique et Objets Connectés à l'ENIAD Berkane : robotique mobile ROS 2, vision par ordinateur, systèmes embarqués, IoT et IA embarquée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#050b16; --panel:#0a1424; --panel2:#0f1d33; --line:#1e3350;
+  --white:#ecf5ff; --grey:#aac0da; --dim:#8aa3c0;
+  --cyan:#00c8ff; --cyan-bright:#4fe3ff; --violet:#8b5cf6; --violet-bright:#b79cff; --mint:#2fe6b0;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--black);color:var(--white);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--cyan);color:#04121f}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.display{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
 
-    <title>Khawla Gueddouri | Robotique, IA & IoT</title>
-    <meta name="description" content="Portfolio professionnel de Khawla Gueddouri, élève ingénieure à l'ENIAD Berkane, spécialisée en robotique, vision par ordinateur et systèmes intelligents.">
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);background:linear-gradient(180deg,rgba(5,11,22,.92),rgba(5,11,22,0));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.topbar.is-scrolled{background:rgba(5,11,22,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(56,110,180,.28)}
+/* robot assis sur le bord bas de la barre : tête + torse dans la barre,
+   jambes pendantes en dessous. Apparaît une fois le hero dépassé, puis
+   marche le long de la barre en suivant le curseur (voir script :
+   --robot-x est son décalage horizontal, borné entre le logo et la nav).
+   Il ne capte jamais le pointeur : aucun lien n'est jamais bloqué. */
+.sitting-robot{--robot-x:0px;--robot-lean:0deg;position:absolute;left:50%;top:calc(100% - 62px);width:80px;height:90px;transform:translate(calc(-50% + var(--robot-x)),-16px) rotate(var(--robot-lean));transform-origin:50% 78%;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s linear .4s;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55));will-change:transform}
+.sitting-robot.is-visible{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--robot-x)),0) rotate(var(--robot-lean));transition:opacity .35s ease,visibility 0s}
+.sitting-robot svg{width:100%;height:100%;pointer-events:none}
+.sitting-robot.is-visible svg{animation:robotAppear .45s cubic-bezier(.2,.65,.25,1)}
+@keyframes robotAppear{from{transform:translateY(-14px)}to{transform:translateY(0)}}
+@keyframes walkBob{from{transform:translateY(0)}to{transform:translateY(-3.5px)}}
+.sitting-robot.is-walking svg{animation:walkBob .19s ease-in-out infinite alternate}
+.sitting-head{transform-box:fill-box;transform-origin:50% 92%;transition:transform .35s ease-out}
+.antenna-ball{transform-box:fill-box;transform-origin:center;animation:antennaPulse 2.4s ease-in-out infinite}
+@keyframes antennaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
+.leg{transform-box:fill-box;transform-origin:50% 4%;animation:legSwing 2.8s ease-in-out infinite alternate}
+.leg-right{animation-delay:-1.4s}
+@keyframes legSwing{from{transform:rotate(5deg)}to{transform:rotate(-6deg)}}
+@keyframes legWalk{from{transform:rotate(17deg)}to{transform:rotate(-17deg)}}
+.sitting-robot.is-walking .leg{animation:legWalk .38s ease-in-out infinite alternate}
+.sitting-robot.is-walking .leg-right{animation-delay:-.19s}
+.arm-wave{transform-box:fill-box;transform-origin:6% 92%;animation:armIdle 3.2s ease-in-out infinite alternate}
+@keyframes armIdle{from{transform:rotate(0deg)}to{transform:rotate(-7deg)}}
+@keyframes armWave{from{transform:rotate(-20deg)}to{transform:rotate(14deg)}}
+@keyframes robotHop{0%,100%{transform:translateY(0)}45%{transform:translateY(-7px)}}
+.mouth-flat,.mouth-smile{transition:opacity .2s ease}
+.mouth-smile{opacity:0}
+.sitting-robot.is-waving .arm-wave{animation:armWave .42s ease-in-out infinite alternate}
+.sitting-robot.is-waving svg{animation:robotHop .45s ease-in-out 2}
+.sitting-robot.is-waving .mouth-smile{opacity:1}
+.sitting-robot.is-waving .mouth-flat{opacity:0}
+.brand{font-family:"Anton",Impact,sans-serif;font-size:20px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;min-height:36px;display:flex;align-items:center;gap:10px}
+.brand .dot{width:10px;height:10px;background:var(--cyan);border-radius:50%;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:flex-end}
+nav a{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);text-decoration:none;min-height:36px;display:inline-flex;align-items:center;padding:4px 2px}
+nav a:hover,nav a:focus-visible{color:var(--white)}
+nav a.cta{color:#fff;background:var(--cyan);padding:6px 14px;border-radius:999px}
+nav a.cta:hover{background:var(--cyan-bright)}
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 0;overflow:hidden;background:radial-gradient(1100px 620px at 72% 30%,#0a1e3a 0%,var(--black) 58%)}
+.hero-word{position:absolute;top:12%;left:50%;transform:translateX(-50%);font-family:"Anton",Impact,sans-serif;font-size:clamp(64px,16.2vw,300px);line-height:.85;letter-spacing:.005em;color:var(--cyan);white-space:nowrap;z-index:1;text-transform:uppercase;user-select:none}
+.hero-word .outline{color:transparent;-webkit-text-stroke:2px var(--cyan)}
+/* grand robot de l'accueil : il marche horizontalement vers le curseur
+   dans son emplacement (au-dessus du nom et des boutons, qu'il ne couvre
+   jamais). Le script pilote --hero-x / --hero-bob / --hero-lean pour le
+   déplacement, --leg-swing / --arm-swing / --wheel-rot pour la marche
+   (jambes et bras en opposition, roues-pieds qui tournent avec la distance
+   parcourue) et --head-tilt pour la tête tournée vers le curseur.
+   Il ne capte jamais le pointeur : aucun lien n'est jamais bloqué. */
+.hero-robot-wrap{--hero-x:0px;--hero-bob:0px;--hero-lean:0deg;--leg-swing:0deg;--arm-swing:0deg;--wheel-rot:0deg;--head-tilt:0deg;position:relative;z-index:2;width:min(430px,74vw);margin:0 auto;pointer-events:none;transform:translate(var(--hero-x),var(--hero-bob)) rotate(var(--hero-lean));transform-origin:50% 86%;will-change:transform}
+.hero-robot{width:100%;height:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.65))}
+.hero-head{transform-box:fill-box;transform-origin:50% 96%;transform:rotate(var(--head-tilt))}
+.hero-arm-left{transform-box:fill-box;transform-origin:92% 6%;transform:rotate(var(--arm-swing))}
+.hero-arm-right{transform-box:fill-box;transform-origin:8% 92%;transform:rotate(calc(var(--arm-swing) * -1))}
+.hero-leg-left{transform-box:fill-box;transform-origin:50% 2%;transform:rotate(var(--leg-swing))}
+.hero-leg-right{transform-box:fill-box;transform-origin:50% 2%;transform:rotate(calc(var(--leg-swing) * -1))}
+.hero-wheel{transform-box:fill-box;transform-origin:center;transform:rotate(var(--wheel-rot))}
+.hero-bottom{position:relative;z-index:3;display:grid;grid-template-columns:1.35fr .9fr;gap:28px;align-items:end;padding:26px 0 34px;border-top:1px solid var(--line);margin-top:8px;background:linear-gradient(180deg,transparent,rgba(5,11,22,.55))}
+.hero-name{font-size:clamp(52px,9.5vw,138px)}
+.hero-name .accent{color:var(--cyan-bright)}
+.hero-role{font-family:"IBM Plex Mono",monospace;font-size:clamp(12px,1.6vw,15px);letter-spacing:.22em;text-transform:uppercase;color:var(--grey);margin-top:14px}
+.hero-role b{color:var(--white);font-weight:600}
+.hero-intro{color:var(--grey);font-size:16.5px;max-width:44ch}
+.hero-intro strong{color:var(--white)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:11px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.btn-primary:hover{background:var(--cyan-bright)}
+.btn-ghost{color:var(--white);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--grey)}
+.hero-meta{position:absolute;z-index:3;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.hero-meta.left{left:var(--pad);top:96px}
+.hero-meta.right{right:var(--pad);top:96px;text-align:right}
+.scroll-hint{position:absolute;right:var(--pad);bottom:190px;z-index:3;writing-mode:vertical-rl;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);background:var(--cyan);color:#fff;overflow:hidden;padding:13px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite}
+.marquee span{font-family:"Anton",Impact,sans-serif;font-size:22px;letter-spacing:.08em;text-transform:uppercase;padding:0 22px;white-space:nowrap}
+.marquee span::after{content:"✦";margin-left:44px;font-size:16px;vertical-align:2px}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+/* ---------- sections ---------- */
+section{padding:clamp(72px,10vw,130px) var(--pad)}
+.sec-head{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:clamp(34px,5vw,58px)}
+.sec-num{font-family:"IBM Plex Mono",monospace;color:var(--cyan-bright);font-size:14px;letter-spacing:.2em}
+.sec-title{font-size:clamp(35px,8vw,104px);overflow-wrap:break-word}
+.sec-title .accent{color:var(--cyan-bright)}
+.sec-title .outline{color:transparent;-webkit-text-stroke:1.6px var(--white)}
+.sec-sub{color:var(--grey);max-width:58ch;font-size:16.5px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,70px);align-items:start}
+.about-lead{font-size:clamp(24px,3.4vw,38px);line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.about-lead .accent{color:var(--cyan-bright)}
+.about p{color:var(--grey);margin-top:20px;font-size:16.5px;max-width:62ch}
+.about p strong{color:var(--white)}
+.facts{border-top:1px solid var(--line)}
+.fact{display:flex;justify-content:space-between;gap:18px;padding:17px 2px;border-bottom:1px solid var(--line)}
+.fact dt{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);padding-top:3px;flex:none}
+.fact dd{text-align:right;font-weight:600;font-size:15.5px}
+.fact dd span{color:var(--grey);font-weight:400}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-top:clamp(40px,6vw,72px)}
+.stat{padding:30px 24px;border-right:1px solid var(--line);background:var(--panel)}
+.stat:last-child{border-right:0}
+.stat .value{font-family:"Anton",Impact,sans-serif;font-size:clamp(40px,5.6vw,72px);line-height:1;color:var(--white)}
+.stat .value em{font-style:normal;color:var(--cyan-bright)}
+.stat .label{margin-top:10px;color:var(--grey);font-size:14px;line-height:1.45}
+
+/* projects */
+.projects{background:linear-gradient(180deg,var(--black),#071426 40%,var(--black))}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px 26px 26px;display:flex;flex-direction:column;gap:14px;transition:border-color .25s,transform .25s,background .25s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--cyan),transparent 70%);opacity:0;transition:opacity .25s}
+.card:hover{border-color:#2c4a6e;transform:translateY(-5px);background:var(--panel2)}
+.card:hover::before{opacity:1}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.card-num{font-family:"Anton",Impact,sans-serif;font-size:54px;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--cyan-bright)}
+.card-icon{width:52px;height:52px;flex:none;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;background:rgba(0,200,255,.08)}
+.card-icon svg{width:28px;height:28px;stroke:var(--cyan-bright);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.card p{color:var(--grey);font-size:15px;flex:1}
+.card .metric{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--white);background:rgba(0,200,255,.12);border:1px solid rgba(0,200,255,.35);border-radius:10px;padding:9px 12px}
+.card .metric b{color:var(--cyan-bright)}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.atelier-band{margin-top:18px;border:1px solid rgba(0,200,255,.45);background:linear-gradient(100deg,rgba(0,200,255,.16),rgba(0,200,255,.03) 60%);border-radius:18px;padding:30px clamp(22px,4vw,40px);display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+.atelier-band h3{font-size:clamp(26px,4vw,40px)}
+.atelier-band p{color:var(--grey);margin-top:8px;max-width:56ch}
+
+/* raw to real */
+.rawreal{background:var(--white);color:#0a1626}
+.rawreal .sec-title .outline{-webkit-text-stroke-color:#0a1626}
+.rawreal .sec-sub{color:#40597a}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid #0a1626;margin-top:10px}
+.step{padding:32px 26px 36px;border-right:2px solid #0a1626;position:relative;background:transparent}
+.step:last-child{border-right:0;background:#0a1626;color:var(--white)}
+.step .n{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.2em;color:var(--cyan);font-weight:600}
+.step h3{font-family:"Anton",Impact,sans-serif;font-size:clamp(30px,3.6vw,46px);text-transform:uppercase;line-height:1;margin:16px 0 14px}
+.step p{font-size:15px;color:#3d526e}
+.step:last-child p{color:#b9cbe2}
+.step .arrow{position:absolute;top:30px;right:-17px;z-index:2;width:32px;height:32px;border-radius:50%;background:var(--cyan);color:#fff;display:grid;place-items:center;font-size:16px;font-weight:700}
+.step:last-child .arrow{display:none}
+.raw-note{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.06em;color:#40597a}
+.raw-note b{color:var(--cyan)}
+
+/* skills */
+.skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.skill-group{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--panel)}
+.skill-group h3{display:flex;align-items:center;gap:12px;font-size:19px;margin-bottom:18px}
+.skill-group h3 .k{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--cyan-bright);letter-spacing:.15em}
+.badges{display:flex;flex-wrap:wrap;gap:9px}
+.badge{font-weight:600;font-size:14.5px;border:1px solid #2a405f;background:#0f1e33;border-radius:999px;padding:9px 16px;transition:border-color .2s,color .2s}
+.badge:hover{border-color:var(--cyan);color:#fff}
+.badge.hot{background:var(--cyan);border-color:var(--cyan);color:#fff}
+
+/* parcours */
+.parcours-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,5vw,72px)}
+.col-title{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan-bright);margin-bottom:8px}
+.timeline{border-top:1px solid var(--line)}
+.entry{padding:26px 2px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:118px 1fr;gap:20px}
+.entry .when{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--dim);letter-spacing:.05em;padding-top:5px;line-height:1.6}
+.entry h3{font-size:20px;line-height:1.3}
+.entry h3 span{color:var(--cyan-bright)}
+.entry .where{color:var(--grey);font-size:14.5px;margin-top:3px}
+.entry p{color:var(--grey);font-size:15px;margin-top:9px;max-width:52ch}
+
+/* recognition */
+.recog{background:linear-gradient(180deg,var(--black),#0d1230)}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cert{border:1px solid var(--line);border-radius:18px;padding:28px 26px;background:var(--panel);display:flex;flex-direction:column;gap:16px}
+.cert .seal{width:58px;height:58px;border-radius:50%;border:2px solid var(--cyan);display:grid;place-items:center;background:rgba(0,200,255,.1)}
+.cert .seal svg{width:28px;height:28px;stroke:var(--cyan-bright);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cert h3{font-size:19px;line-height:1.35}
+.cert p{color:var(--grey);font-size:14.5px}
+.engage{margin-top:18px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.engage-main{border-radius:18px;padding:clamp(28px,4vw,44px);background:var(--cyan);color:#fff}
+.engage-main .k{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.engage-main h3{font-family:"Anton",Impact,sans-serif;font-size:clamp(34px,5vw,58px);text-transform:uppercase;line-height:1.02;margin:16px 0 14px}
+.engage-main p{color:rgba(255,255,255,.88);max-width:52ch}
+.engage-side{display:flex;flex-direction:column;gap:18px}
+.engage-card{flex:1;border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--panel)}
+.engage-card h3{font-size:19px;margin-bottom:8px}
+.engage-card p{color:var(--grey);font-size:15px}
+.engage-card .k{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan-bright);display:block;margin-bottom:10px}
+
+/* contact */
+.contact{padding-bottom:0;text-align:left;overflow:hidden}
+.contact-title{font-size:clamp(44px,12.5vw,196px)}
+.contact-title .accent{color:var(--cyan-bright)}
+.contact-title .outline{color:transparent;-webkit-text-stroke:2px var(--white)}
+.contact-sub{color:var(--grey);font-size:17px;max-width:56ch;margin-top:26px}
+.contact-links{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+.contact-link{border:1px solid var(--line);border-radius:18px;padding:26px 28px;text-decoration:none;background:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:96px;transition:border-color .2s,transform .2s}
+.contact-link:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.contact-link .k{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:8px}
+.contact-link .v{font-size:clamp(17px,2.4vw,22px);font-weight:700;word-break:break-all}
+.contact-link .go{flex:none;width:48px;height:48px;border-radius:50%;background:var(--cyan);color:#fff;display:grid;place-items:center;font-size:20px}
+footer{margin-top:clamp(60px,8vw,100px);border-top:1px solid var(--line);padding:26px var(--pad) 34px;display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+footer a{color:var(--grey);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+footer a:hover{color:var(--white)}
+
+/* reveal: content is visible by default; JS only adds a one-shot entrance
+   animation just before the element scrolls into view */
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.js .reveal.in{animation:rise .7s cubic-bezier(.2,.65,.25,1) both}
+.js .reveal.d1.in{animation-delay:.08s}.js .reveal.d2.in{animation-delay:.16s}.js .reveal.d3.in{animation-delay:.24s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-robot{animation:floaty 6s ease-in-out infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.robot-eye{transform-origin:center;transform-box:fill-box;animation:blink 4.6s infinite}
+.robot-pupil{will-change:transform}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.lidar-ring{transform-origin:center;transform-box:fill-box;animation:spinSlow 9s linear infinite}
+
+@media (max-width:1020px){
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .cert-grid{grid-template-columns:repeat(2,1fr)}
+  .pipeline{grid-template-columns:repeat(2,1fr)}
+  .step{border-bottom:2px solid #0a1626}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(3),.step:nth-child(4){border-bottom:0}
+  .step .arrow{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat{border-bottom:1px solid var(--line)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:0}
+}
+@media (max-width:760px){
+  .topbar{padding:12px 16px;gap:10px}
+  .brand{font-size:17px;letter-spacing:.03em}
+  .sitting-robot{width:66px;height:74px;top:calc(100% - 51px)}
+  nav a.cta{padding:6px 13px}
+  nav a:not(.cta){display:none}
+  .hero{padding-top:92px}
+  .hero-word{top:15%;font-size:16.5vw}
+  .hero-meta{display:none}
+  .scroll-hint{display:none}
+  .hero-robot-wrap{width:min(280px,64vw)}
+  .hero-bottom{grid-template-columns:1fr;gap:18px}
+  .about-grid,.parcours-grid,.skill-groups,.engage,.contact-links{grid-template-columns:1fr}
+  .proj-grid,.cert-grid{grid-template-columns:1fr}
+  .pipeline{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:2px solid #0a1626}
+  .step:last-child{border-bottom:0}
+  .entry{grid-template-columns:1fr;gap:6px}
+  .fact{flex-direction:column;gap:4px}
+  .fact dd{text-align:left}
+  .contact-link{padding:22px}
+}
+
+/* ---------- palette filière : cyan robotique/vision · violet IA · menthe IoT ---------- */
+.brand .dot{background:linear-gradient(135deg,var(--cyan) 0 40%,var(--violet) 40% 72%,var(--mint) 72%)}
+nav a.cta{background:var(--cyan);color:#04121f}
+nav a.cta:hover{background:var(--mint)}
+.hero{background:
+  radial-gradient(900px 560px at 78% 22%,rgba(139,92,246,.16) 0%,transparent 58%),
+  radial-gradient(1000px 620px at 18% 30%,rgba(0,200,255,.13) 0%,transparent 55%),
+  linear-gradient(rgba(56,110,180,.07) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(56,110,180,.07) 1px,transparent 1px),
+  var(--black);
+  background-size:auto,auto,54px 54px,54px 54px,auto}
+.hero-word{color:var(--cyan)}
+.hero-word .outline{-webkit-text-stroke-color:var(--violet)}
+.hero-name .accent{color:var(--violet-bright)}
+.hero-role .role-robot{color:var(--cyan-bright)}
+.hero-role .role-ai{color:var(--violet-bright)}
+.hero-role .role-iot{color:var(--mint)}
+.hero-meta.left{color:var(--cyan-bright)}
+.hero-meta.right{color:var(--mint)}
+.btn-primary{background:var(--cyan);border-color:var(--cyan);color:#04121f}
+.btn-primary:hover{background:var(--mint);border-color:var(--mint)}
+.marquee{background:linear-gradient(90deg,#5b21b6,#7c3aed 55%,#6d28d9);color:#fff}
+.marquee span::after{color:var(--mint)}
+.about-lead .accent{color:var(--violet-bright)}
+#projets .sec-num{color:var(--violet-bright)}
+#projets .sec-title .accent{color:var(--violet-bright)}
+#competences .sec-num{color:var(--mint)}
+#reconnaissance .sec-num{color:var(--mint)}
+#reconnaissance .sec-title .accent{color:var(--mint)}
+.contact-title .accent{color:var(--violet-bright)}
+.stat:nth-child(1) .value em{color:var(--violet-bright)}
+.stat:nth-child(2) .value em{color:var(--cyan-bright)}
+.stat:nth-child(3) .value em{color:var(--mint)}
+.stat:nth-child(4) .value em{color:var(--cyan-bright)}
+.card{--a:var(--cyan-bright);--a-rgb:0,200,255}
+.card:nth-child(3n+2){--a:var(--violet-bright);--a-rgb:139,92,246}
+.card:nth-child(3n){--a:var(--mint);--a-rgb:47,230,176}
+.card::before{background:linear-gradient(90deg,rgb(var(--a-rgb)),transparent 70%)}
+.card-num{-webkit-text-stroke-color:var(--a)}
+.card-icon{background:rgba(var(--a-rgb),.09)}
+.card-icon svg{stroke:var(--a)}
+.card .metric{background:rgba(var(--a-rgb),.1);border-color:rgba(var(--a-rgb),.4)}
+.card .metric b{color:var(--a)}
+.atelier-band{border-color:rgba(139,92,246,.5);background:linear-gradient(100deg,rgba(139,92,246,.18),rgba(0,200,255,.05) 60%)}
+.step:nth-child(1) .n{color:#0a8a64}
+.step:nth-child(2) .n{color:#0077b6}
+.step:nth-child(3) .n{color:#6d28d9}
+.step:nth-child(4) .n{color:var(--mint)}
+.step .arrow{background:var(--cyan);color:#04121f}
+.raw-note b{color:#6d28d9}
+.skill-group{--a:var(--cyan-bright)}
+.skill-group:nth-child(2){--a:var(--violet-bright)}
+.skill-group:nth-child(3){--a:var(--mint)}
+.skill-group h3 .k{color:var(--a)}
+.badge:hover{border-color:var(--a)}
+.badge.hot{background:var(--cyan);border-color:var(--cyan);color:#04121f}
+.skill-group:nth-child(2) .badge.hot{background:var(--violet);border-color:var(--violet);color:#fff}
+.skill-group:nth-child(3) .badge.hot{background:var(--mint);border-color:var(--mint);color:#04121f}
+.parcours-grid>div:last-child .col-title{color:var(--violet-bright)}
+.entry h3 span{color:var(--cyan-bright)}
+.cert{--a:var(--cyan);--a-bright:var(--cyan-bright);--a-rgb:0,200,255}
+.cert:nth-child(3n+2){--a:var(--violet);--a-bright:var(--violet-bright);--a-rgb:139,92,246}
+.cert:nth-child(3n){--a:var(--mint);--a-bright:var(--mint);--a-rgb:47,230,176}
+.cert .seal{border-color:var(--a);background:rgba(var(--a-rgb),.1)}
+.cert .seal svg{stroke:var(--a-bright)}
+.engage-main{background:linear-gradient(120deg,#5b21b6,#7c3aed 60%,#2563eb);color:#fff}
+.engage-main .k{color:var(--mint);opacity:1}
+.engage-card .k{color:var(--mint)}
+.engage-side .engage-card:last-child .k{color:var(--cyan-bright)}
+.contact-link:hover{border-color:var(--cyan)}
+.contact-link .go{background:linear-gradient(135deg,var(--cyan),var(--mint));color:#04121f}
+.contact-link:nth-child(2) .go{background:var(--violet);color:#fff}
+.contact-link:nth-child(4) .go{background:var(--violet);color:#fff}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
 </head>
-
 <body>
 
-    <!-- BACKGROUND -->
-    <div class="ambient-background" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#accueil"><span class="dot" aria-hidden="true"></span>Khawla&nbsp;G.</a>
+  <!-- robot assis sur le bord bas de la barre : apparaît au scroll, marche
+       le long de la barre en suivant le curseur, yeux et tête le suivent -->
+  <div class="sitting-robot" id="sittingRobot" aria-hidden="true">
+    <svg viewBox="0 0 96 108" focusable="false" aria-hidden="true">
+      <!-- ombre d'assise sur le bord de la barre -->
+      <ellipse cx="48" cy="76" rx="21" ry="2.6" fill="#000" opacity=".4"/>
+      <!-- jambes pendantes -->
+      <g class="leg leg-left">
+        <rect x="34" y="71" width="9" height="29" rx="4.5" fill="#16283f" stroke="#38506f" stroke-width="1.4"/>
+        <ellipse cx="38.5" cy="101.5" rx="9" ry="5" fill="#0d1a2e" stroke="#38506f" stroke-width="1.4"/>
+        <path d="M31 103.5h15" stroke="#2fe6b0" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g class="leg leg-right">
+        <rect x="53" y="71" width="9" height="29" rx="4.5" fill="#16283f" stroke="#38506f" stroke-width="1.4"/>
+        <ellipse cx="57.5" cy="101.5" rx="9" ry="5" fill="#0d1a2e" stroke="#38506f" stroke-width="1.4"/>
+        <path d="M50 103.5h15" stroke="#4fe3ff" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <!-- bras gauche posé sur le bord, bras droit qui salue -->
+      <path d="M31 56q-14 5-15.5 17" fill="none" stroke="#9db4cf" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="15" cy="74.5" r="5.5" fill="#0d1a2e" stroke="#38506f" stroke-width="1.4"/>
+      <g class="arm-wave">
+        <path d="M65 56q14-2 17.5-16" fill="none" stroke="#9db4cf" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="84" cy="37" r="6" fill="#2fe6b0"/>
+      </g>
+      <!-- torse et assise -->
+      <rect x="29" y="47" width="38" height="25" rx="9" fill="#0d1a2e" stroke="#38506f" stroke-width="1.6"/>
+      <circle cx="48" cy="59.5" r="7" fill="none" stroke="#00c8ff" stroke-width="2.2"/>
+      <circle cx="48" cy="59.5" r="3" fill="#8b5cf6"/>
+      <rect x="31" y="69" width="34" height="6.5" rx="3.25" fill="#24344d"/>
+      <!-- tête : penche vers le curseur (voir script) -->
+      <g class="sitting-head">
+        <line x1="48" y1="14" x2="48" y2="8" stroke="#9db4cf" stroke-width="3" stroke-linecap="round"/>
+        <circle class="antenna-ball" cx="48" cy="5.5" r="3.4" fill="#2fe6b0"/>
+        <rect x="19" y="28" width="6" height="14" rx="3" fill="#8b5cf6"/>
+        <rect x="71" y="28" width="6" height="14" rx="3" fill="#8b5cf6"/>
+        <rect x="24" y="13" width="48" height="36" rx="13" fill="#0d1a2e" stroke="#38506f" stroke-width="1.6"/>
+        <rect x="29" y="18" width="38" height="26" rx="9" fill="#060d18" stroke="#1c2f4a" stroke-width="1.2"/>
+        <g class="robot-eye">
+          <circle class="robot-eye-ring" cx="39.5" cy="30" r="5.6" fill="none" stroke="#4fe3ff" stroke-width="2.2"/>
+          <g class="robot-pupil" data-max="2.6" data-range="130">
+            <circle cx="39.5" cy="30" r="2.4" fill="#4fe3ff"/>
+            <circle cx="38.7" cy="29.2" r=".8" fill="#ffffff" opacity=".9"/>
+          </g>
+        </g>
+        <g class="robot-eye">
+          <circle class="robot-eye-ring" cx="56.5" cy="30" r="5.6" fill="none" stroke="#b79cff" stroke-width="2.2"/>
+          <g class="robot-pupil" data-max="2.6" data-range="130">
+            <circle cx="56.5" cy="30" r="2.4" fill="#b79cff"/>
+            <circle cx="55.7" cy="29.2" r=".8" fill="#ffffff" opacity=".9"/>
+          </g>
+        </g>
+        <rect class="mouth-flat" x="43.5" y="39" width="9" height="1.9" rx=".95" fill="#38506f"/>
+        <path class="mouth-smile" d="M43 38.4q5 4.2 10 0" fill="none" stroke="#2fe6b0" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <nav aria-label="Navigation principale">
+    <a href="#apropos">À propos</a>
+    <a href="#projets">Projets</a>
+    <a href="#competences">Compétences</a>
+    <a href="#parcours">Parcours</a>
+    <a href="#contact" class="cta">Contact</a>
+  </nav>
+</header>
 
-    <!-- NAVIGATION -->
-    <header class="header">
-        <div class="container header-inner">
+<!-- ================= HERO ================= -->
+<div class="hero" id="accueil">
+  <p class="hero-meta left">Robotique<br>Objets connectés</p>
+  <p class="hero-meta right">ENIAD Berkane<br>Oujda · Maroc</p>
+  <div class="hero-word" aria-hidden="true">PORT<span class="outline">FOLIO</span></div>
 
-            <a href="#home" class="logo" aria-label="Khawla Gueddouri - Accueil">
-                K<span>.</span>GDR
-            </a>
+  <div class="hero-robot-wrap" id="heroRobotWrap">
+  <svg class="hero-robot" viewBox="0 0 420 430" role="img" aria-label="Robot mobile stylisé avec lidar, caméra et bras articulé, qui marche vers le curseur">
+    <!-- orbit rings -->
+    <circle cx="210" cy="205" r="178" fill="none" stroke="#24344d" stroke-width="1.5" stroke-dasharray="3 9"/>
+    <circle cx="210" cy="205" r="140" fill="none" stroke="#12365e" stroke-width="1.5"/>
+    <g class="lidar-ring">
+      <circle cx="210" cy="27" r="6" fill="#4fe3ff"/>
+      <circle cx="348" cy="320" r="4" fill="#b79cff"/>
+      <circle cx="72" cy="320" r="4" fill="#2fe6b0"/>
+    </g>
+    <!-- tête : penche vers le curseur pendant la marche (voir script) -->
+    <g class="hero-head">
+    <!-- antenna -->
+    <line x1="210" y1="86" x2="210" y2="52" stroke="#9db4cf" stroke-width="5" stroke-linecap="round"/>
+    <circle class="antenna-ball" cx="210" cy="44" r="10" fill="#2fe6b0"/>
+    <circle cx="210" cy="44" r="18" fill="none" stroke="#2fe6b0" stroke-width="1.5" opacity=".45"/>
+    <!-- head -->
+    <rect x="118" y="86" width="184" height="138" rx="42" fill="#0d1a2e" stroke="#38506f" stroke-width="2"/>
+    <rect x="136" y="104" width="148" height="102" rx="30" fill="#060d18" stroke="#1c2f4a" stroke-width="1.5"/>
+    <!-- eyes / camera : les pupilles suivent le curseur (voir script) -->
+    <g class="robot-eye">
+      <circle class="robot-eye-ring" cx="176" cy="146" r="17" fill="none" stroke="#4fe3ff" stroke-width="4"/>
+      <g class="robot-pupil" data-max="7.5" data-range="190">
+        <circle cx="176" cy="146" r="6.5" fill="#4fe3ff"/>
+        <circle cx="173.8" cy="143.8" r="2" fill="#ffffff" opacity=".9"/>
+      </g>
+    </g>
+    <g class="robot-eye">
+      <circle class="robot-eye-ring" cx="244" cy="146" r="17" fill="none" stroke="#b79cff" stroke-width="4"/>
+      <g class="robot-pupil" data-max="7.5" data-range="190">
+        <circle cx="244" cy="146" r="6.5" fill="#b79cff"/>
+        <circle cx="241.8" cy="143.8" r="2" fill="#ffffff" opacity=".9"/>
+      </g>
+    </g>
+    <rect x="182" y="182" width="56" height="7" rx="3.5" fill="#38506f"/>
+    <!-- ears / sensors -->
+    <rect x="100" y="132" width="18" height="46" rx="8" fill="#8b5cf6"/>
+    <rect x="302" y="132" width="18" height="46" rx="8" fill="#8b5cf6"/>
+    </g>
+    <!-- neck + body -->
+    <rect x="192" y="224" width="36" height="18" fill="#24344d"/>
+    <path d="M140 242 h140 l16 92 a14 14 0 0 1 -14 17 h-144 a14 14 0 0 1 -14 -17 z" fill="#0d1a2e" stroke="#38506f" stroke-width="2"/>
+    <circle cx="210" cy="292" r="27" fill="none" stroke="#00c8ff" stroke-width="3"/>
+    <circle cx="210" cy="292" r="11" fill="#8b5cf6"/>
+    <path d="M160 330 h100" stroke="#24344d" stroke-width="5" stroke-linecap="round"/>
+    <!-- bras : balancent en opposition pendant la marche -->
+    <g class="hero-arm-left">
+      <path d="M140 262 q-52 14 -58 66" fill="none" stroke="#9db4cf" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="82" cy="336" r="15" fill="#0d1a2e" stroke="#38506f" stroke-width="2"/>
+    </g>
+    <g class="hero-arm-right">
+      <path d="M280 262 q52 -6 66 -52" fill="none" stroke="#9db4cf" stroke-width="13" stroke-linecap="round"/>
+      <circle cx="350" cy="202" r="15" fill="#2fe6b0"/>
+    </g>
+    <!-- ombre au sol -->
+    <ellipse cx="210" cy="422" rx="118" ry="7" fill="#000" opacity=".55"/>
+    <!-- jambes à roues-pieds : pas alternés, roues qui tournent avec la distance -->
+    <g class="hero-leg-left">
+      <rect x="158" y="348" width="20" height="38" rx="10" fill="#16283f" stroke="#38506f" stroke-width="2"/>
+      <g class="hero-wheel">
+        <circle cx="168" cy="392" r="24" fill="#060d18" stroke="#38506f" stroke-width="3"/>
+        <path d="M146 392h44M168 370v44M152.5 376.5l31 31M183.5 376.5l-31 31" stroke="#2a405f" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="168" cy="392" r="8" fill="#00c8ff"/>
+      </g>
+    </g>
+    <g class="hero-leg-right">
+      <rect x="242" y="348" width="20" height="38" rx="10" fill="#16283f" stroke="#38506f" stroke-width="2"/>
+      <g class="hero-wheel">
+        <circle cx="252" cy="392" r="24" fill="#060d18" stroke="#38506f" stroke-width="3"/>
+        <path d="M230 392h44M252 370v44M236.5 376.5l31 31M267.5 376.5l-31 31" stroke="#2a405f" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="252" cy="392" r="8" fill="#2fe6b0"/>
+      </g>
+    </g>
+    <!-- base -->
+    <rect x="150" y="356" width="120" height="16" rx="8" fill="#24344d"/>
+  </svg>
+  </div>
 
-            <nav class="nav-links" id="main-nav" aria-label="Navigation principale">
-                <a href="#home" class="nav-link active">Accueil</a>
-                <a href="#identity" class="nav-link">À propos</a>
-                <a href="#skills" class="nav-link">Compétences</a>
-                <a href="#experience" class="nav-link">Expérience</a>
-                <a href="#projects" class="nav-link">Projets</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </nav>
+  <p class="scroll-hint" aria-hidden="true">Défiler ↓</p>
 
-            <button class="menu-toggle" type="button"
-                    aria-label="Ouvrir le menu"
-                    aria-controls="main-nav"
-                    aria-expanded="false">
-                <i class="fas fa-bars" aria-hidden="true"></i>
-            </button>
+  <div class="hero-bottom">
+    <div>
+      <h1 class="display hero-name">Khawla<br><span class="accent">Gueddouri</span></h1>
+      <p class="hero-role"><b class="role-robot">Robotique</b> · <b class="role-ai">Intelligence Artificielle</b> · <b class="role-iot">IoT</b></p>
+    </div>
+    <div>
+      <p class="hero-intro">Élève ingénieure en <strong>Robotique et Objets Connectés</strong> à l'ENIAD Berkane. Je développe des solutions en robotique mobile, vision par ordinateur et systèmes embarqués et connectés.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projets">Voir les projets ↓</a>
+        <a class="btn btn-ghost" href="https://gueddourikhawla-lgtm.github.io/mon-portfolio/atelier/" target="_blank" rel="noopener">Atelier interactif ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
 
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>ROS 2</span><span>Vision par ordinateur</span><span>Edge AI</span><span>ESP32</span><span>Robotique mobile</span><span>IoT</span><span>OpenCV</span><span>Systèmes embarqués</span>
+  </div>
+</div>
+
+<!-- ================= À PROPOS ================= -->
+<section class="about" id="apropos">
+  <div class="sec-head reveal">
+    <span class="sec-num">/ 01</span>
+    <h2 class="display sec-title">À <span class="outline">propos</span></h2>
+  </div>
+  <div class="about-grid">
+    <div class="reveal">
+      <p class="about-lead">Ingénierie, créativité et innovation — <span class="accent">relier le monde physique au monde numérique.</span></p>
+      <p>Je suis <strong>Khawla Gueddouri</strong>, élève ingénieure à l'École Nationale de l'Intelligence Artificielle et du Digital (ENIAD) de Berkane, issue d'un parcours en électronique et informatique industrielle.</p>
+      <p>Mon intérêt se concentre sur la <strong>robotique</strong>, les <strong>systèmes embarqués</strong>, l'<strong>Internet des Objets</strong> et l'<strong>intelligence artificielle</strong>. J'aime développer des solutions concrètes : un robot qui perçoit son environnement, un modèle d'IA qui tient dans quelques centaines de kilo-octets, un capteur qui parle au cloud.</p>
+      <p>Ancienne présidente du <strong>Club RIOT</strong>, je m'investis également dans le leadership, la collaboration et la réalisation de projets technologiques en équipe.</p>
+    </div>
+    <dl class="facts reveal d1">
+      <div class="fact"><dt>Formation</dt><dd>Robotique et Objets Connectés <span>— ENIAD Berkane</span></dd></div>
+      <div class="fact"><dt>Domaines</dt><dd>Robotique mobile · Vision · IoT · Edge AI</dd></div>
+      <div class="fact"><dt>Base</dt><dd>Oujda, Maroc</dd></div>
+      <div class="fact"><dt>Engagement</dt><dd>Ancienne présidente du Club RIOT</dd></div>
+      <div class="fact"><dt>Projets</dt><dd>9 projets présentés ci-dessous</dd></div>
+    </dl>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="value"><span data-count="95.67" data-decimals="2">95,67</span><em> %</em></div><p class="label">Précision du modèle Edge AI de reconnaissance de panneaux (INT8 QAT)</p></div>
+    <div class="stat"><div class="value"><span data-count="0.355" data-decimals="3">0,355</span><em> Mo</em></div><p class="label">Taille du modèle final quantifié, pensé pour l'embarqué</p></div>
+    <div class="stat"><div class="value"><span data-count="43">43</span><em> classes</em></div><p class="label">Panneaux de signalisation reconnus (dataset GTSRB)</p></div>
+    <div class="stat"><div class="value">≈<span data-count="33">33</span><em> FPS</em></div><p class="label">Traitement temps réel du robot d'évitement d'obstacles</p></div>
+  </div>
+</section>
+
+<!-- ================= PROJETS ================= -->
+<section class="projects" id="projets">
+  <div class="sec-head reveal">
+    <span class="sec-num">/ 02</span>
+    <h2 class="display sec-title">Pro<span class="accent">jets</span></h2>
+    <p class="sec-sub">Neuf projets, du modèle d'IA embarqué au robot mobile simulé, en passant par les objets connectés ESP32. Simulations et réalisations sont distinguées honnêtement sur chaque carte.</p>
+  </div>
+
+  <div class="proj-grid">
+    <article class="card reveal">
+      <div class="card-top"><span class="card-num">01</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3 21 20H3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span></div>
+      <h3>Edge AI — Reconnaissance de panneaux de signalisation</h3>
+      <p>Classification des panneaux GTSRB optimisée pour l'embarqué : quantization FP16/INT8 (PTQ et QAT) et pruning, avec comparaison complète des modèles.</p>
+      <p class="metric"><b>95,67 %</b> de précision · <b>0,355 Mo</b> · 43 classes · modèle final INT8 QAT</p>
+      <div class="tags"><span class="tag">TensorFlow Lite</span><span class="tag">Quantization</span><span class="tag">Pruning</span><span class="tag">GTSRB</span></div>
+    </article>
+
+    <article class="card reveal d1">
+      <div class="card-top"><span class="card-num">02</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.5 3.5"/></svg></span></div>
+      <h3>Robot mobile ROS 2 — Évitement d'obstacles</h3>
+      <p>Robot mobile autonome développé et testé en simulation : perception de l'environnement, détection d'obstacles et navigation dans Gazebo, visualisée sous RViz.</p>
+      <p class="metric">Traitement temps réel à <b>≈ 33 FPS</b> · simulation Gazebo</p>
+      <div class="tags"><span class="tag">ROS 2</span><span class="tag">Gazebo</span><span class="tag">RViz</span><span class="tag">Python</span></div>
+    </article>
+
+    <article class="card reveal d2">
+      <div class="card-top"><span class="card-num">03</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-5 9 5v12"/><path d="M8 21v-7h8v7"/><path d="M8 10.5h.01M16 10.5h.01"/></svg></span></div>
+      <h3>Robots d'entrepôt — Simulation Unity</h3>
+      <p>Deux robots d'entrepôt coordonnés dans un environnement virtuel Unity, avec réservation et libération d'un trajet partagé pour éviter les conflits de circulation.</p>
+      <p class="metric"><b>2 robots</b> coordonnés · trajet partagé réservé/libéré</p>
+      <div class="tags"><span class="tag">Unity</span><span class="tag">Simulation</span><span class="tag">Coordination</span></div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-top"><span class="card-num">04</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg></span></div>
+      <h3>Détection de somnolence du conducteur</h3>
+      <p>Surveillance de l'état du conducteur par vision : suivi du visage et des yeux avec OpenCV et MediaPipe, déployé sur Raspberry Pi avec alerte rapide.</p>
+      <p class="metric">Alerte en <b>moins de 2 secondes</b> · Raspberry Pi</p>
+      <div class="tags"><span class="tag">OpenCV</span><span class="tag">MediaPipe</span><span class="tag">Raspberry Pi</span><span class="tag">Python</span></div>
+    </article>
+
+    <article class="card reveal d1">
+      <div class="card-top"><span class="card-num">05</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 3.5s6 6.6 6 11a6 6 0 1 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.7"/></svg></span></div>
+      <h3>Électrovanne intelligente ESP32</h3>
+      <p>Commande connectée d'une électrovanne pilotée par ESP32, conçue et validée en simulation Wokwi avant tout déploiement matériel.</p>
+      <p class="metric">Prototype <b>simulé sous Wokwi</b> · commande Wi-Fi</p>
+      <div class="tags"><span class="tag">ESP32</span><span class="tag">Wokwi</span><span class="tag">IoT</span></div>
+    </article>
+
+    <article class="card reveal d2">
+      <div class="card-top"><span class="card-num">06</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M5 20c4-1 3-5 6-7s6-1 8-6"/><path d="M5 15c3-.8 3-4 5.5-5.5S15 8.5 17 5"/><circle cx="5" cy="20" r="1.4"/><circle cx="19" cy="5" r="1.4"/></svg></span></div>
+      <h3>Détection de gaz connectée</h3>
+      <p>Surveillance de la qualité de l'air par capteurs de gaz de la famille MQ reliés à un ESP32, avec remontée des mesures et seuil d'alerte.</p>
+      <p class="metric">Capteurs <b>MQ + ESP32</b> · alerte sur seuil</p>
+      <div class="tags"><span class="tag">ESP32</span><span class="tag">Capteurs MQ</span><span class="tag">MQTT</span></div>
+    </article>
+
+    <article class="card reveal">
+      <div class="card-top"><span class="card-num">07</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10.5a3.5 3.5 0 0 1 0 3M10 9a5.5 5.5 0 0 1 0 6"/></svg></span></div>
+      <h3>Contrôle d'accès RFID</h3>
+      <p>Identification par badges RFID avec journalisation des passages dans un fichier Excel : qui entre, quand, et avec quel badge.</p>
+      <p class="metric">Badges <b>RFID</b> · journal des accès sous Excel</p>
+      <div class="tags"><span class="tag">RFID</span><span class="tag">Excel</span><span class="tag">Embarqué</span></div>
+    </article>
+
+    <article class="card reveal d1">
+      <div class="card-top"><span class="card-num">08</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 21V8"/><path d="M4 10 20 5.5"/><path d="M8.5 8.9l1.6 2.4M13 7.6l1.6 2.4M17.5 6.3l1.6 2.4"/><path d="M2.5 21h19"/></svg></span></div>
+      <h3>Barrière de parking automatisée</h3>
+      <p>Barrière de parking pilotée par Arduino Uno : détection du véhicule, commande du servomoteur et logique d'ouverture/fermeture sécurisée.</p>
+      <p class="metric">Pilotage <b>Arduino Uno</b> · servomoteur</p>
+      <div class="tags"><span class="tag">Arduino Uno</span><span class="tag">Servomoteur</span><span class="tag">Capteurs</span></div>
+    </article>
+
+    <article class="card reveal d2">
+      <div class="card-top"><span class="card-num">09</span>
+        <span class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg></span></div>
+      <h3>Sites pédagogiques</h3>
+      <p>Pages web pédagogiques conçues en HTML, CSS et JavaScript pour présenter des notions techniques de façon claire, interactive et adaptée au mobile.</p>
+      <p class="metric">Interfaces <b>responsives</b> · HTML / CSS / JavaScript</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+    </article>
+
+  </div>
+
+  <div class="atelier-band reveal">
+    <div>
+      <h3 class="display">L'atelier des projets</h3>
+      <p>Huit de ces projets se testent en direct dans un atelier interactif : lancez chaque scénario, suivez ses étapes et voyez le système réagir.</p>
+    </div>
+    <a class="btn btn-primary" href="https://gueddourikhawla-lgtm.github.io/mon-portfolio/atelier/" target="_blank" rel="noopener">Ouvrir l'atelier ↗</a>
+  </div>
+</section>
+
+<!-- ================= FROM RAW TO REAL ================= -->
+<section class="rawreal">
+  <div class="sec-head reveal">
+    <span class="sec-num">/ 03</span>
+    <h2 class="display sec-title">From raw<br><span class="outline">to real</span></h2>
+    <p class="sec-sub">Ma façon de construire un système robotique : partir du signal brut du capteur et aller jusqu'à l'action réelle, en gardant chaque étape mesurable.</p>
+  </div>
+  <div class="pipeline reveal">
+    <div class="step"><span class="n">ÉTAPE 01</span><h3>Capteur</h3><p>Le monde physique devient signal : caméra, lidar simulé, capteurs MQ, lecteur RFID. Tout commence par une mesure fiable.</p><span class="arrow" aria-hidden="true">→</span></div>
+    <div class="step"><span class="n">ÉTAPE 02</span><h3>Traitement</h3><p>OpenCV, MediaPipe ou un modèle quantifié transforment le signal en information : un obstacle, un panneau, un état de fatigue.</p><span class="arrow" aria-hidden="true">→</span></div>
+    <div class="step"><span class="n">ÉTAPE 03</span><h3>Décision</h3><p>ROS 2, logique embarquée ou coordination multi-robots : le système choisit quoi faire, et dans quel ordre.</p><span class="arrow" aria-hidden="true">→</span></div>
+    <div class="step"><span class="n">ÉTAPE 04</span><h3>Action</h3><p>Le robot évite, la barrière s'ouvre, l'alerte part en moins de deux secondes. Le numérique agit sur le réel.</p></div>
+  </div>
+  <p class="raw-note reveal">Du prototype simulé (Gazebo, Wokwi, Unity) à la validation chiffrée : <b>95,67 % · 0,355 Mo · ≈33 FPS · &lt;2 s</b>.</p>
+</section>
+
+<!-- ================= COMPÉTENCES ================= -->
+<section id="competences">
+  <div class="sec-head reveal">
+    <span class="sec-num">/ 04</span>
+    <h2 class="display sec-title">Compé<span class="accent">tences</span></h2>
+  </div>
+  <div class="skill-groups">
+    <div class="skill-group reveal">
+      <h3><span class="k">A</span> Robotique &amp; simulation</h3>
+      <div class="badges"><span class="badge hot">ROS 2</span><span class="badge">ROS 1</span><span class="badge">Gazebo</span><span class="badge">RViz</span><span class="badge">RoboDK</span><span class="badge">Unity (RV/RA)</span><span class="badge">Fusion</span></div>
+    </div>
+    <div class="skill-group reveal d1">
+      <h3><span class="k">B</span> IA &amp; vision par ordinateur</h3>
+      <div class="badges"><span class="badge hot">OpenCV</span><span class="badge">MediaPipe</span><span class="badge">Machine Learning</span><span class="badge">Deep Learning</span><span class="badge">TinyML</span><span class="badge">Edge computing</span></div>
+    </div>
+    <div class="skill-group reveal">
+      <h3><span class="k">C</span> Embarqué &amp; IoT</h3>
+      <div class="badges"><span class="badge hot">ESP32</span><span class="badge">Arduino</span><span class="badge">Raspberry Pi</span><span class="badge">Capteurs / actionneurs</span><span class="badge">Wi-Fi</span><span class="badge">MQTT</span><span class="badge">Wokwi</span><span class="badge">Fritzing</span></div>
+    </div>
+    <div class="skill-group reveal d1">
+      <h3><span class="k">D</span> Développement &amp; outils</h3>
+      <div class="badges"><span class="badge hot">Python</span><span class="badge">C++</span><span class="badge">HTML / CSS / JavaScript</span><span class="badge">Linux</span><span class="badge">Git / GitHub</span><span class="badge">Trello</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARCOURS ================= -->
+<section id="parcours">
+  <div class="sec-head reveal">
+    <span class="sec-num">/ 05</span>
+    <h2 class="display sec-title">Par<span class="outline">cours</span></h2>
+  </div>
+  <div class="parcours-grid">
+    <div class="reveal">
+      <p class="col-title">Expérience professionnelle</p>
+      <div class="timeline">
+        <div class="entry">
+          <p class="when">Juil. — Sept.<br>2026</p>
+          <div><h3>ESPACENET <span>SARL</span></h3><p class="where">Service informatique — Oujda</p></div>
         </div>
-    </header>
-
-
-    <main>
-
-        <!-- ======================= -->
-        <!-- 01 - HERO SECTION       -->
-        <!-- ======================= -->
-
-        <section id="home" class="hero section">
-
-            <div class="container hero-content">
-
-                <div class="hero-text">
-
-                    <div class="hero-status">
-                        <span class="status-dot"></span>
-                        Robotique · Vision · Systèmes embarqués
-                    </div>
-
-                    <p class="hero-intro">Bonjour, je suis</p>
-
-                    <h1 class="hero-title">
-                        Khawla <br>
-                        <span class="gradient-text">GUEDDOURI.</span>
-                    </h1>
-
-                    <h2 class="hero-role">
-                        Robotique <span>·</span>
-                        Intelligence Artificielle <span>·</span>
-                        IoT
-                    </h2>
-
-                    <p class="hero-description">
-                        Élève ingénieure en Robotique et Objets Connectés à l'ENIAD Berkane,
-                        je développe des solutions en robotique et systèmes intelligents.
-                        Mes projets couvrent la robotique mobile, la vision par ordinateur
-                        et les systèmes embarqués et connectés.
-                    </p>
-
-                    <div class="hero-actions">
-
-                        <a href="#projects" class="btn btn-primary">
-                            Découvrir mes projets
-                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        </a>
-
-                        <a href="#contact" class="btn btn-outline">
-                            Me contacter
-                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                        </a>
-
-                    </div>
-
-                    <div class="hero-stack">
-                        <span>TECH STACK</span>
-                        <div class="stack-items">
-                            <span>Python</span>
-                            <span>ROS 2</span>
-                            <span>ESP32</span>
-                            <span>Computer Vision</span>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- Visual CSS animation -->
-                <div class="hero-visual" aria-hidden="true">
-                    <div class="visual-glow"></div>
-                    <div class="orbit orbit-one"></div>
-                    <div class="orbit orbit-two"></div>
-
-                    <div class="visual-core">
-                        <i class="fas fa-microchip"></i>
-                    </div>
-
-                    <div class="floating-tag tag-ai">AI</div>
-                    <div class="floating-tag tag-iot">IoT</div>
-                    <div class="floating-tag tag-robot">ROS 2</div>
-                </div>
-
-            </div>
-
-            <a href="#identity" class="scroll-indicator">
-                <span>SCROLL TO EXPLORE</span>
-                <i class="fas fa-arrow-down" aria-hidden="true"></i>
-            </a>
-
-        </section>
-
-
-        <!-- ======================= -->
-        <!-- 02 - ABOUT ME           -->
-        <!-- ======================= -->
-
-        <section id="identity" class="section about-section">
-
-            <div class="container">
-
-                <div class="section-heading">
-                    <span class="section-number">01 / ABOUT ME</span>
-                    <h2>Au-delà du <span class="gradient-text">code.</span></h2>
-                    <p>Découvrez mon parcours, ma vision et ce qui me motive.</p>
-                </div>
-
-                <div class="about-grid">
-
-                    <div class="about-visual">
-                        <div class="about-visual-inner">
-                            <i class="fas fa-brain" aria-hidden="true"></i>
-                            <span>THINK. BUILD. INNOVATE.</span>
-                        </div>
-                    </div>
-
-                    <div class="about-content">
-
-                        <span class="eyebrow">QUI SUIS-JE ?</span>
-
-                        <h3>
-                            Ingénierie, créativité
-                            <span class="gradient-text">et innovation.</span>
-                        </h3>
-
-                        <p>
-                            Mon parcours en électronique et informatique
-                            industrielle m'a donné une base concrète pour
-                            comprendre les systèmes, du capteur jusqu'à
-                            l'application.
-                        </p>
-
-                        <p>
-                            J'aime concevoir des solutions qui relient
-                            le monde physique au monde numérique, en
-                            partant d'un besoin réel pour construire un
-                            système utile, testable et améliorable.
-                        </p>
-
-                        <p>
-                            En tant qu'ancienne présidente du Club RIOT,
-                            je m'investis également dans le leadership,
-                            la collaboration et la réalisation de
-                            projets technologiques.
-                        </p>
-
-                        <div class="about-highlights">
-
-                            <div class="highlight-item">
-                                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-                                <div>
-                                    <strong>Parcours</strong>
-                                    <span>Électronique et informatique industrielle</span>
-                                </div>
-                            </div>
-
-                            <div class="highlight-item">
-                                <i class="fas fa-robot" aria-hidden="true"></i>
-                                <div>
-                                    <strong>Approche</strong>
-                                    <span>Relier le physique au numérique</span>
-                                </div>
-                            </div>
-
-                            <div class="highlight-item">
-                                <i class="fas fa-users" aria-hidden="true"></i>
-                                <div>
-                                    <strong>Leadership</strong>
-                                    <span>Ancienne présidente du Club RIOT</span>
-                                </div>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- ======================= -->
-        <!-- 03 - SKILLS             -->
-        <!-- ======================= -->
-
-        <section id="skills" class="section skills-section">
-
-            <div class="container">
-
-                <div class="section-heading">
-                    <span class="section-number">02 / EXPERTISE</span>
-                    <h2>Mes <span class="gradient-text">compétences.</span></h2>
-                    <p>Les technologies et domaines que j'explore et utilise dans mes projets.</p>
-                </div>
-
-                <div class="skills-grid">
-
-                    <article class="skill-card">
-                        <div class="skill-icon"><i class="fas fa-microchip" aria-hidden="true"></i></div>
-                        <h3>Embarqué & IoT</h3>
-                        <p>Capteurs, actionneurs et objets connectés.</p>
-                        <div class="skill-tags"><span>ESP32</span><span>Arduino</span><span>Raspberry Pi</span><span>Wi-Fi</span><span>MQTT</span><span>Wokwi</span><span>Fritzing</span></div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon"><i class="fas fa-robot" aria-hidden="true"></i></div>
-                        <h3>Robotique & conception</h3>
-                        <p>Simulation, programmation de robots et conception.</p>
-                        <div class="skill-tags"><span>ROS 1</span><span>ROS 2</span><span>Gazebo</span><span>RViz</span><span>RoboDK</span><span>Unity (RV/RA)</span><span>Autodesk Fusion</span></div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
-                        <h3>IA & vision</h3>
-                        <p>Vision par ordinateur et modèles embarqués.</p>
-                        <div class="skill-tags"><span>Machine Learning</span><span>Deep Learning</span><span>OpenCV</span><span>MediaPipe</span><span>TinyML</span><span>Edge Computing</span></div>
-                    </article>
-
-                    <article class="skill-card">
-                        <div class="skill-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
-                        <h3>Programmation & outils</h3>
-                        <p>Développement logiciel et travail collaboratif.</p>
-                        <div class="skill-tags"><span>Python</span><span>C++</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Linux</span><span>Git</span><span>GitHub</span><span>Trello</span></div>
-                    </article>
-
-                </div>
-                <p class="soft-skills"><strong>Soft skills :</strong> résolution de problèmes, communication technique, organisation, leadership associatif.</p>
-
-            </div>
-        </section>
-
-
-        <!-- ======================= -->
-        <!-- 04 - EXPERIENCE         -->
-        <!-- ======================= -->
-
-        <section id="experience" class="section experience-section">
-
-            <div class="container">
-
-                <div class="section-heading">
-                    <span class="section-number">03 / EXPERIENCE</span>
-                    <h2>Mon <span class="gradient-text">parcours.</span></h2>
-                    <p>Des expériences qui renforcent mes compétences techniques et professionnelles.</p>
-                </div>
-
-                <div class="timeline">
-
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <span class="timeline-category">EXPÉRIENCE · JUIL. – SEPT. 2026</span>
-                            <h3>ESPACENET SARL, Oujda</h3>
-                            <h4>Service informatique</h4>
-                            <p>Expérience de trois mois au sein du service informatique.</p>
-                        </div>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <span class="timeline-category">EXPÉRIENCE TECHNIQUE · MAI – JUIL. 2024</span>
-                            <h3>ONEE-BE, Oujda</h3>
-                            <h4>Réseau et plan de défense</h4>
-                            <p>Cartographie du réseau DTO/XO, nœuds critiques et scénarios de protection du plan de défense.</p>
-                        </div>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <span class="timeline-category">EXPÉRIENCE D'INITIATION · JUIL. 2023</span>
-                            <h3>FASEG, Oujda</h3>
-                            <h4>Suivi administratif</h4>
-                            <p>Observation du traitement des autorisations et du suivi administratif des dossiers.</p>
-                        </div>
-                    </article>
-
-                </div>
-
-                <h3 class="subheading">Formation</h3>
-                <div class="timeline">
-
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <span class="timeline-category">2024 – PRÉSENT</span>
-                            <h3>ENIAD, Berkane</h3>
-                            <h4>Cycle ingénieur en Robotique et Objets Connectés</h4>
-                            
-                        </div>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <span class="timeline-category">DUT · MENTION BIEN</span>
-                            <h3>EST d'Oujda</h3>
-                            <h4>Électronique et Informatique Industrielle</h4>
-                            
-                        </div>
-                    </article>
-
-                    <article class="timeline-item">
-                        <div class="timeline-marker"></div>
-                        <div class="timeline-content">
-                            <span class="timeline-category">BACCALAURÉAT PROFESSIONNEL · MENTION BIEN</span>
-                            <h3>Génie électrique</h3>
-                            <h4>Option maintenance des véhicules automobiles</h4>
-                            
-                        </div>
-                    </article>
-
-                </div>
-
-                <div class="extras">
-                    <div>
-                        <h3>Engagement associatif</h3>
-                        <ul>
-                            <li>Ancienne présidente du Club RIOT</li>
-                            <li>Trésorière du Club RIOT (ancien mandat)</li>
-                            <li>Intervenante au forum d'orientation (nov. 2026)</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3>Certifications</h3>
-                        <ul>
-                            <li>Conception et prototypage</li>
-                            <li>Impression 3D et fabrication additive</li>
-                            <li>Usinage CNC</li>
-                            <li>Innovation technologique et développement de produits</li>
-                            <li>Sécurité et normes, séminaires et ateliers pratiques</li>
-                        </ul>
-                        <p>Centre universitaire de prototypage et d'innovation</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- ======================= -->
-        <!-- 05 - PROJECTS           -->
-        <!-- ======================= -->
-
-        <section id="projects" class="section projects-section">
-
-            <div class="container">
-
-                <div class="section-heading">
-                    <span class="section-number">04 / SELECTED WORK</span>
-                    <h2>Projets <span class="gradient-text">sélectionnés.</span></h2>
-                    <p>De la conception électronique à l'intelligence artificielle appliquée.</p>
-                </div>
-
-                <div class="projects-grid">
-
-                    <article class="project-card">
-                        <div class="project-visual project-ai">
-                            <div class="project-icon"><i class="fas fa-traffic-light" aria-hidden="true"></i></div>
-                            <span class="project-index">01</span>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">EDGE AI · 2026</span>
-                            <h3>Reconnaissance de panneaux (GTSRB)</h3>
-                            <p>Modèle d'IA léger qui reconnaît les panneaux de signalisation, pensé pour un système embarqué.</p>
-                            <p class="project-result">95,67 % d’accuracy · 0,355 Mo · 43 classes</p>
-                            <div class="project-technologies"><span>TensorFlow Lite</span></div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-visual project-security">
-                            <div class="project-icon"><i class="fas fa-warehouse" aria-hidden="true"></i></div>
-                            <span class="project-index">02</span>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">SIMULATION ROBOTIQUE · 2026</span>
-                            <h3>Robots d'entrepôt</h3>
-                            <p>Deux robots circulent entre les étagères : l'un réserve le trajet partagé, l'autre attend qu'il soit libéré.</p>
-                            <p class="project-result">Aucun conflit de trajet dans la simulation</p>
-                            <div class="project-technologies"><span>Unity</span><span>C#</span></div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-visual project-iot">
-                            <div class="project-icon"><i class="fas fa-eye" aria-hidden="true"></i></div>
-                            <span class="project-index">03</span>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">VISION PAR ORDINATEUR · PFA 2026</span>
-                            <h3>Détection de somnolence au volant</h3>
-                            <p>Système qui surveille le conducteur et l'alerte lorsqu'il montre des signes de fatigue.</p>
-                            <p class="project-result">Fatigue détectée en moins de 2 s, alerte sonore</p>
-                            <div class="project-technologies"><span>Python</span><span>OpenCV</span><span>MediaPipe</span><span>Raspberry Pi</span></div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-visual project-ai">
-                            <div class="project-icon"><i class="fas fa-robot" aria-hidden="true"></i></div>
-                            <span class="project-index">04</span>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">ROBOTIQUE MOBILE · 2026</span>
-                            <h3>Évitement d'obstacles par vision</h3>
-                            <p>Robot mobile simulé qui détecte les obstacles avec sa caméra et les évite en temps réel.</p>
-                            <p class="project-result">≈ 33 FPS · évitement en simulation</p>
-                            <div class="project-technologies"><span>ROS 2</span><span>Gazebo</span><span>OpenCV</span></div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-visual project-security">
-                            <div class="project-icon"><i class="fas fa-faucet-drip" aria-hidden="true"></i></div>
-                            <span class="project-index">05</span>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">IOT · 2026</span>
-                            <h3>Électrovanne intelligente</h3>
-                            <p>Gestion de l'eau simulée : repère un écart anormal et commande l'électrovanne.</p>
-                            <p class="project-result">Écart détecté et vanne commandée en simulation</p>
-                            <div class="project-technologies"><span>ESP32</span><span>Wokwi</span></div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-visual project-iot">
-                            <div class="project-icon"><i class="fas fa-wind" aria-hidden="true"></i></div>
-                            <span class="project-index">06</span>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">IOT · 2025</span>
-                            <h3>Détection de gaz et alertes</h3>
-                            <p>Système connecté qui surveille la présence de gaz et envoie une alerte à distance.</p>
-                            <p class="project-result">Alertes e-mail et SMS si seuil dépassé</p>
-                            <div class="project-technologies"><span>ESP32</span><span>Capteurs MQ</span><span>MQTT</span></div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-visual project-ai">
-                            <div class="project-icon"><i class="fas fa-id-card" aria-hidden="true"></i></div>
-                            <span class="project-index">07</span>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">SYSTÈMES EMBARQUÉS · 2024</span>
-                            <h3>Contrôle d'accès RFID</h3>
-                            <p>Contrôle d’accès par badge qui garde une trace de chaque entrée.</p>
-                            <p class="project-result">Date et heure enregistrées dans Excel</p>
-                            <div class="project-technologies"><span>RFID</span><span>ESP32/Arduino</span><span>Excel</span></div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-visual project-security">
-                            <div class="project-icon"><i class="fas fa-square-parking" aria-hidden="true"></i></div>
-                            <span class="project-index">08</span>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">SYSTÈMES EMBARQUÉS</span>
-                            <h3>Barrière automatique de parking</h3>
-                            <p>Barrière qui s'ouvre à l'arrivée d'un véhicule, puis se referme.</p>
-                            <p class="project-result">Ouverture à la détection, fermeture temporisée</p>
-                            <div class="project-technologies"><span>Arduino Uno</span></div>
-                        </div>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-visual project-iot">
-                            <div class="project-icon"><i class="fas fa-globe" aria-hidden="true"></i></div>
-                            <span class="project-index">09</span>
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">WEB</span>
-                            <h3>Sites pédagogiques</h3>
-                            <p>Deux sites qui expliquent simplement le machine learning et les systèmes multi-agents.</p>
-                            <p class="project-result">2 sites publiés en ligne</p>
-                            <div class="project-links">
-                                <a href="https://hub-rl.vercel.app" target="_blank" rel="noopener noreferrer">Machine learning ↗</a>
-                                <a href="https://hub-sma.vercel.app" target="_blank" rel="noopener noreferrer">Multi-agents ↗</a>
-                            </div>
-                        </div>
-                    </article>
-
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- ======================= -->
-        <!-- 06 - CONTACT            -->
-        <!-- ======================= -->
-
-        <section id="contact" class="section contact-section">
-
-            <div class="container">
-
-                <div class="contact-content">
-
-                    <span class="section-number">
-                        05 / GET IN TOUCH
-                    </span>
-
-                    <h2>
-                        Construisons quelque chose
-                        <span class="gradient-text">d'intelligent.</span>
-                    </h2>
-
-                    <p>
-                        Vous avez un projet ou une opportunité,
-                        une idée innovante ou simplement envie
-                        d'échanger autour de la technologie ?
-                        N'hésitez pas à me contacter.
-                    </p>
-
-                    <div class="contact-actions">
-
-                        <a href="mailto:gueddourikhawla@gmail.com"
-                           class="btn btn-primary">
-                            <i class="fas fa-envelope" aria-hidden="true"></i>
-                            Envoyer un email
-                        </a>
-
-                        <a href="https://www.linkedin.com/in/khawla-gueddouri-365893252/"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn btn-outline">
-                            <i class="fab fa-linkedin" aria-hidden="true"></i>
-                            LinkedIn
-                        </a>
-
-                    </div>
-
-                    <div class="contact-email">
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
-                        <a href="mailto:gueddourikhawla@gmail.com">
-                            gueddourikhawla@gmail.com
-                        </a>
-                    </div>
-
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-
-    <!-- ======================= -->
-    <!-- FOOTER                  -->
-    <!-- ======================= -->
-
-    <footer class="footer">
-
-        <div class="container footer-inner">
-
-            <a href="#home" class="footer-logo">
-                K<span>.</span>GDR
-            </a>
-
-            <p>
-                Designed & Developed by
-                <strong>Khawla Gueddouri</strong>
-            </p>
-
-            <div class="footer-socials">
-
-                <a href="mailto:gueddourikhawla@gmail.com"
-                   aria-label="Email">
-                    <i class="fas fa-envelope" aria-hidden="true"></i>
-                </a>
-
-                <a href="https://www.linkedin.com/in/khawla-gueddouri-365893252/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="LinkedIn">
-                    <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                </a>
-
-            </div>
-
+        <div class="entry">
+          <p class="when">Mai — Juil.<br>2024</p>
+          <div><h3>ONEE<span>-BE</span></h3><p class="where">Oujda</p>
+          <p>Cartographie du réseau DTO/XO et repérage des nœuds critiques pour des scénarios de protection du plan de défense.</p></div>
         </div>
-
-        <div class="footer-bottom">
-            <p>© 2026 Khawla Gueddouri. Tous droits réservés.</p>
+        <div class="entry">
+          <p class="when">Juillet<br>2023</p>
+          <div><h3>FASEG</h3><p class="where">Oujda</p>
+          <p>Observation du traitement des autorisations et du suivi administratif des dossiers.</p></div>
         </div>
+      </div>
+    </div>
+    <div class="reveal d1">
+      <p class="col-title">Formation</p>
+      <div class="timeline">
+        <div class="entry">
+          <p class="when">2024 —<br>présent</p>
+          <div><h3>Cycle ingénieur — Robotique et Objets Connectés</h3><p class="where">ENIAD, Berkane</p>
+          <p>École Nationale de l'Intelligence Artificielle et du Digital : robotique mobile, vision, systèmes embarqués et IA.</p></div>
+        </div>
+        <div class="entry">
+          <p class="when">DUT</p>
+          <div><h3>DUT Électronique et Informatique Industrielle</h3><p class="where">EST, Oujda — mention Bien</p></div>
+        </div>
+        <div class="entry">
+          <p class="when">Bac pro</p>
+          <div><h3>Baccalauréat professionnel en génie électrique</h3><p class="where">Option maintenance des véhicules automobiles — mention Bien</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    </footer>
+<!-- ================= RECONNAISSANCE ================= -->
+<section class="recog" id="reconnaissance">
+  <div class="sec-head reveal">
+    <span class="sec-num">/ 06</span>
+    <h2 class="display sec-title">Recon<span class="accent">naissance</span></h2>
+    <p class="sec-sub">Certifications obtenues au centre universitaire de prototypage et d'innovation, et engagement associatif.</p>
+  </div>
 
+  <div class="cert-grid">
+    <article class="cert reveal">
+      <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 19l7-7a4.2 4.2 0 1 0-6-6l-7 7v6z"/><path d="m14.5 7.5 2 2"/></svg></span>
+      <h3>Conception et prototypage</h3>
+      <p>Centre universitaire de prototypage et d'innovation.</p>
+    </article>
+    <article class="cert reveal d1">
+      <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span>
+      <h3>Impression 3D et fabrication additive</h3>
+      <p>Centre universitaire de prototypage et d'innovation.</p>
+    </article>
+    <article class="cert reveal d2">
+      <span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span>
+      <h3>Usinage CNC</h3>
+      <p>Centre universitaire de prototypage et d'innovation.</p>
+    </article>
+    <article class="cert reveal">
+      <span class="seal"><svg viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg></span>
+      <h3>Innovation technologique et développement de produits</h3>
+      <p>Centre universitaire de prototypage et d'innovation.</p>
+    </article>
+    <article class="cert reveal d1">
+      <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.9 7 9.8 4-1.9 7-5.2 7-9.8V5.8z"/><path d="m9 11.8 2.2 2.2L15.4 9.8"/></svg></span>
+      <h3>Sécurité et normes</h3>
+      <p>Séminaires et ateliers pratiques — centre universitaire de prototypage et d'innovation.</p>
+    </article>
+    <article class="cert reveal d2">
+      <span class="seal"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.5-1.8 7 5-2.8 5 2.8-1.8-7"/></svg></span>
+      <h3>Mentions Bien</h3>
+      <p>DUT Électronique et Informatique Industrielle et baccalauréat professionnel en génie électrique.</p>
+    </article>
+  </div>
 
-    <!-- JAVASCRIPT -->
-    <script src="script.js" defer></script>
+  <div class="engage">
+    <div class="engage-main reveal">
+      <p class="k">Engagement associatif</p>
+      <h3>Ancienne présidente du Club RIOT</h3>
+      <p>Leadership, collaboration et réalisation de projets technologiques en équipe au sein du club Robotique et Objets Connectés de l'ENIAD.</p>
+    </div>
+    <div class="engage-side">
+      <div class="engage-card reveal d1">
+        <span class="k">Club RIOT</span>
+        <h3>Trésorière — ancien mandat</h3>
+        <p>Gestion et suivi des activités du club avant d'en assurer la présidence.</p>
+      </div>
+      <div class="engage-card reveal d2">
+        <span class="k">Novembre 2026</span>
+        <h3>Intervenante au forum d'orientation</h3>
+        <p>Présentation du parcours et des débouchés en robotique et objets connectés.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="sec-head reveal" style="margin-bottom:10px">
+    <span class="sec-num">/ 07</span>
+  </div>
+  <h2 class="display contact-title reveal">Let's work<br><span class="accent">together</span><span class="outline">.</span></h2>
+  <p class="contact-sub reveal">Un projet en robotique, vision par ordinateur, systèmes embarqués ou IA embarquée ? Écrivez-moi — je réponds avec plaisir.</p>
+
+  <div class="contact-links">
+    <a class="contact-link reveal" href="mailto:gueddourikhawla@gmail.com">
+      <span><span class="k">E-mail</span><span class="v">gueddourikhawla@gmail.com</span></span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="contact-link reveal d1" href="https://www.linkedin.com/in/khawla-gueddouri-365893252/" target="_blank" rel="noopener">
+      <span><span class="k">LinkedIn</span><span class="v">khawla-gueddouri</span></span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="contact-link reveal" href="https://github.com/gueddourikhawla-lgtm" target="_blank" rel="noopener">
+      <span><span class="k">GitHub</span><span class="v">gueddourikhawla-lgtm</span></span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+    <a class="contact-link reveal d1" href="https://gueddourikhawla-lgtm.github.io/mon-portfolio/atelier/" target="_blank" rel="noopener">
+      <span><span class="k">Atelier interactif</span><span class="v">Tester les projets en direct</span></span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Khawla Gueddouri — Robotique · IA · IoT</span>
+  <span><a href="#accueil">Retour en haut ↑</a></span>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* duplicate marquee content for a seamless loop */
+var track = document.getElementById('marqueeTrack');
+if (track) track.innerHTML += track.innerHTML;
+
+/* scroll reveal */
+var revealEls = document.querySelectorAll('.reveal');
+if (!reduced) {
+  var pending = Array.prototype.slice.call(revealEls);
+  function revealNear(){
+    var limit = window.innerHeight + 420;
+    pending = pending.filter(function(el){
+      if (el.getBoundingClientRect().top < limit) { el.classList.add('in'); return false; }
+      return true;
+    });
+    if (!pending.length) clearInterval(revealTimer);
+  }
+  var revealTimer = setInterval(revealNear, 350);
+  window.addEventListener('scroll', revealNear, {passive:true});
+  window.addEventListener('resize', revealNear);
+  revealNear();
+  /* safety net: never leave a section hidden */
+  setTimeout(function(){ revealEls.forEach(function(el){ el.classList.add('in'); }); clearInterval(revealTimer); }, 3500);
+} else {
+  revealEls.forEach(function(el){ el.classList.add('in'); });
+}
+
+/* animated counters (French decimal comma) */
+function animateCount(el){
+  var target = parseFloat(el.getAttribute('data-count'));
+  var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+  if (reduced || !target) return;
+  var start = null, dur = 1400;
+  function fmt(v){ return v.toFixed(decimals).replace('.', ','); }
+  function tick(ts){
+    if (!start) start = ts;
+    var p = Math.min((ts - start) / dur, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(target * eased);
+    if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(target);
+  }
+  requestAnimationFrame(tick);
+}
+var counters = document.querySelectorAll('[data-count]');
+if ('IntersectionObserver' in window && !reduced) {
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); }
+    });
+  }, {threshold: 0.5});
+  counters.forEach(function(el){ cio.observe(el); });
+}
+
+/* ---- robot interactif : hero + robot assis dans la barre ----
+   Les pupilles cyan et violet suivent le curseur (ou le doigt) en douceur,
+   limitées dans leurs orbites, et reviennent au centre quand le curseur sort.
+   Dans l'accueil, le grand robot marche vers le curseur (voir plus bas).
+   Au scroll, le robot assis sur le bord bas de la barre prend le relais :
+   il marche le long de la barre en suivant le curseur horizontalement
+   (sans jamais capter le pointeur, pour ne jamais bloquer un lien),
+   sa tête penche vers le curseur, et un clic près de lui le fait saluer.
+   Quand le curseur sort de la fenêtre, il rentre au centre en marchant. */
+var topbarEl = document.querySelector('.topbar');
+var sittingRobotEl = document.getElementById('sittingRobot');
+var sittingHeadEl = sittingRobotEl ? sittingRobotEl.querySelector('.sitting-head') : null;
+var heroEl = document.querySelector('.hero');
+var heroWrapEl = document.getElementById('heroRobotWrap');
+var brandEl = document.querySelector('.brand');
+var navEl = document.querySelector('.topbar nav');
+var sittingVisible = false;
+
+var pupilStates = Array.prototype.map.call(document.querySelectorAll('.robot-pupil'), function(el){
+  return {
+    el: el,
+    ring: el.parentNode.querySelector('.robot-eye-ring'),
+    inSitting: !!(sittingRobotEl && sittingRobotEl.contains(el)),
+    max: parseFloat(el.getAttribute('data-max') || '7'),
+    range: parseFloat(el.getAttribute('data-range') || '180'),
+    x: 0, y: 0, tx: 0, ty: 0
+  };
+});
+var eyePointer = null;      /* {x, y} en coordonnées viewport, ou null */
+var eyeRaf = null;
+
+function eyeTargets(){
+  var heroRect = heroEl ? heroEl.getBoundingClientRect() : null;
+  var inHero = !!(eyePointer && heroRect &&
+    eyePointer.x >= heroRect.left && eyePointer.x <= heroRect.right &&
+    eyePointer.y >= heroRect.top && eyePointer.y <= heroRect.bottom);
+  pupilStates.forEach(function(s){
+    var active = eyePointer && !reduced && (s.inSitting ? sittingVisible : inHero);
+    if (!active || !s.ring) { s.tx = 0; s.ty = 0; return; }
+    var r = s.ring.getBoundingClientRect();
+    var dx = eyePointer.x - (r.left + r.width / 2);
+    var dy = eyePointer.y - (r.top + r.height / 2);
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 1) { s.tx = 0; s.ty = 0; return; }
+    /* magnitude saturée : regard franc au loin, subtil de près, jamais hors orbite */
+    var mag = s.max * (1 - Math.exp(-dist / s.range));
+    s.tx = (dx / dist) * mag;
+    s.ty = (dy / dist) * mag;
+  });
+  /* la tête du robot assis penche vers le curseur, sans exagérer */
+  if (sittingHeadEl && sittingRobotEl) {
+    var tilt = 0;
+    if (eyePointer && sittingVisible && !reduced) {
+      var rr = sittingRobotEl.getBoundingClientRect();
+      tilt = Math.max(-7, Math.min(7, (eyePointer.x - (rr.left + rr.width / 2)) / 45));
+    }
+    sittingHeadEl.style.transform = 'rotate(' + tilt.toFixed(2) + 'deg)';
+  }
+  /* la tête du grand robot penche vers le curseur (cible lissée par la
+     boucle de marche ci-dessous, qui applique --head-tilt) */
+  heroHeadTarget = 0;
+  if (eyePointer && inHero && !reduced) {
+    heroHeadTarget = Math.max(-5, Math.min(5,
+      (eyePointer.x - (window.innerWidth / 2 + heroX)) / 55));
+  }
+  eyeAnimate();
+}
+function eyeAnimate(){
+  if (eyeRaf !== null) return;
+  eyeRaf = requestAnimationFrame(function step(){
+    var settled = true;
+    pupilStates.forEach(function(s){
+      s.x += (s.tx - s.x) * 0.16;
+      s.y += (s.ty - s.y) * 0.16;
+      if (Math.abs(s.tx - s.x) > 0.02 || Math.abs(s.ty - s.y) > 0.02) settled = false;
+      else { s.x = s.tx; s.y = s.ty; }
+      s.el.style.transform = 'translate(' + s.x.toFixed(2) + 'px,' + s.y.toFixed(2) + 'px)';
+    });
+    eyeRaf = settled ? null : requestAnimationFrame(step);
+  });
+}
+
+/* ---- marche du robot assis le long de la barre ---- */
+var robotX = 0;          /* décalage horizontal actuel depuis le centre */
+var robotTargetX = 0;    /* décalage visé */
+var robotLean = 0;       /* inclinaison dans le sens de la marche */
+var walkRaf = null;
+var walkReturnTimer = null;
+
+function applyRobotX(){
+  if (!sittingRobotEl) return;
+  sittingRobotEl.style.setProperty('--robot-x', robotX.toFixed(1) + 'px');
+  sittingRobotEl.style.setProperty('--robot-lean', robotLean.toFixed(2) + 'deg');
+}
+/* zone de marche : entre la fin du logo et le début de la navigation,
+   pour ne jamais masquer ni le logo, ni un lien, ni le bouton Contact.
+   La position du curseur sur toute la largeur est projetée sur cette
+   zone : curseur à droite, robot au bout droit de sa zone, et inversement. */
+function walkCenterBounds(){
+  var half = sittingRobotEl ? sittingRobotEl.offsetWidth / 2 : 40;
+  var min = half + 8;
+  var max = window.innerWidth - half - 8;
+  if (brandEl) min = Math.max(min, brandEl.getBoundingClientRect().right + half + 6);
+  if (navEl) max = Math.min(max, navEl.getBoundingClientRect().left - half - 6);
+  if (min > max) { var mid = (min + max) / 2; min = mid; max = mid; }
+  return [min, max];
+}
+function setWalkTarget(clientX){
+  if (reduced || !sittingRobotEl) return;
+  clearTimeout(walkReturnTimer);
+  var b = walkCenterBounds();
+  var ratio = Math.max(0, Math.min(1, clientX / window.innerWidth));
+  var center = b[0] + ratio * (b[1] - b[0]);
+  robotTargetX = center - window.innerWidth / 2;
+  startWalk();
+}
+function walkHome(delay){
+  clearTimeout(walkReturnTimer);
+  walkReturnTimer = setTimeout(function(){ robotTargetX = 0; startWalk(); }, delay || 0);
+}
+function startWalk(){
+  if (walkRaf !== null || reduced || !sittingRobotEl) return;
+  walkRaf = requestAnimationFrame(walkStep);
+}
+function walkStep(){
+  walkRaf = null;
+  if (!sittingVisible) {
+    robotX = 0; robotTargetX = 0; robotLean = 0;
+    sittingRobotEl.classList.remove('is-walking');
+    applyRobotX();
+    return;
+  }
+  var diff = robotTargetX - robotX;
+  if (Math.abs(diff) <= 0.6) {
+    robotX = robotTargetX;
+    robotLean += (0 - robotLean) * 0.2;
+    if (Math.abs(robotLean) < 0.05) robotLean = 0;
+    sittingRobotEl.classList.remove('is-walking');
+    applyRobotX();
+    if (robotLean !== 0) walkRaf = requestAnimationFrame(walkStep);
+    return;
+  }
+  /* pas plafonné : il marche, il ne se téléporte pas ; il ralentit en arrivant */
+  var step = Math.max(-3.6, Math.min(3.6, diff * 0.08));
+  if (Math.abs(step) < 0.4) step = (diff > 0 ? 1 : -1) * Math.min(0.4, Math.abs(diff));
+  robotX += step;
+  robotLean += (Math.max(-5.5, Math.min(5.5, step * 1.6)) - robotLean) * 0.12;
+  sittingRobotEl.classList.toggle('is-walking', Math.abs(diff) > 3);
+  applyRobotX();
+  if (eyePointer) eyeTargets();   /* regard et tête suivent pendant la marche */
+  walkRaf = requestAnimationFrame(walkStep);
+}
+
+/* ---- marche du grand robot de l'accueil vers le curseur ----
+   Il se déplace horizontalement dans son emplacement du hero, au-dessus
+   du nom et des boutons qu'il ne couvre donc jamais, borné pour rester
+   entièrement dans l'écran. Pas plafonné et ralentissement à l'arrivée :
+   il marche, il ne se téléporte pas. La phase des pas avance avec la
+   distance réellement parcourue, donc jambes, bras, rebond et roues
+   s'arrêtent en douceur quand il arrive, et repartent quand le curseur
+   bouge. Curseur sorti / doigt levé / scroll passé le hero : il rentre
+   au centre en marchant. */
+var heroX = 0;            /* décalage horizontal actuel depuis le centre */
+var heroTargetX = 0;      /* décalage visé */
+var heroLean = 0;         /* inclinaison du corps dans le sens de la marche */
+var heroPhase = 0;        /* phase des pas, avance avec la distance */
+var heroAmp = 0;          /* amplitude des pas, 0 à l'arrêt, 1 en marche */
+var heroWheelRot = 0;     /* rotation des roues-pieds, liée à la distance */
+var heroHeadTilt = 0;     /* inclinaison de tête appliquée */
+var heroHeadTarget = 0;   /* inclinaison de tête visée (voir eyeTargets) */
+var heroRaf = null;
+var heroReturnTimer = null;
+
+function applyHero(){
+  if (!heroWrapEl) return;
+  var swing = Math.sin(heroPhase) * heroAmp;
+  heroWrapEl.style.setProperty('--hero-x', heroX.toFixed(1) + 'px');
+  heroWrapEl.style.setProperty('--hero-bob', (-Math.abs(Math.sin(heroPhase)) * 7 * heroAmp).toFixed(2) + 'px');
+  heroWrapEl.style.setProperty('--hero-lean', heroLean.toFixed(2) + 'deg');
+  heroWrapEl.style.setProperty('--leg-swing', (swing * 15).toFixed(2) + 'deg');
+  heroWrapEl.style.setProperty('--arm-swing', (swing * -12).toFixed(2) + 'deg');
+  heroWrapEl.style.setProperty('--wheel-rot', heroWheelRot.toFixed(1) + 'deg');
+  heroWrapEl.style.setProperty('--head-tilt', heroHeadTilt.toFixed(2) + 'deg');
+}
+/* zone sûre : le robot entier reste dans l'écran, avec une petite marge */
+function heroBounds(){
+  var half = heroWrapEl ? heroWrapEl.offsetWidth / 2 : 160;
+  var lo = 14 + half - window.innerWidth / 2;
+  var hi = window.innerWidth - 14 - half - window.innerWidth / 2;
+  if (lo > hi) { lo = 0; hi = 0; }
+  return [lo, hi];
+}
+function setHeroTarget(clientX){
+  if (reduced || !heroWrapEl) return;
+  clearTimeout(heroReturnTimer);
+  var b = heroBounds();
+  heroTargetX = Math.max(b[0], Math.min(b[1], clientX - window.innerWidth / 2));
+  startHeroWalk();
+}
+function heroWalkHome(delay){
+  clearTimeout(heroReturnTimer);
+  heroReturnTimer = setTimeout(function(){ heroTargetX = 0; startHeroWalk(); }, delay || 0);
+}
+function startHeroWalk(){
+  if (heroRaf !== null || reduced || !heroWrapEl) return;
+  heroRaf = requestAnimationFrame(heroWalkStep);
+}
+function heroWalkStep(){
+  heroRaf = null;
+  var diff = heroTargetX - heroX;
+  var moving = Math.abs(diff) > 0.6;
+  var leanTarget = 0;
+  if (moving) {
+    var step = Math.max(-6, Math.min(6, diff * 0.07));
+    if (Math.abs(step) < 0.45) step = (diff > 0 ? 1 : -1) * Math.min(0.45, Math.abs(diff));
+    heroX += step;
+    heroPhase += Math.abs(step) * 0.055;
+    heroWheelRot += step * 2.4;
+    leanTarget = Math.max(-3.5, Math.min(3.5, step * 0.65));
+  } else {
+    heroX = heroTargetX;
+  }
+  heroAmp += ((moving ? 1 : 0) - heroAmp) * 0.14;
+  if (!moving && heroAmp < 0.01) heroAmp = 0;
+  heroLean += (leanTarget - heroLean) * 0.12;
+  if (!moving && Math.abs(heroLean) < 0.02) heroLean = 0;
+  heroHeadTilt += (heroHeadTarget - heroHeadTilt) * 0.1;
+  if (Math.abs(heroHeadTarget - heroHeadTilt) < 0.02) heroHeadTilt = heroHeadTarget;
+  if (heroWrapEl) heroWrapEl.classList.toggle('is-walking', moving || heroAmp > 0.25);
+  applyHero();
+  if (eyePointer) eyeTargets();   /* regard et tête suivent pendant la marche */
+  if (moving || heroAmp > 0 || heroLean !== 0 || heroHeadTilt !== heroHeadTarget) {
+    heroRaf = requestAnimationFrame(heroWalkStep);
+  }
+}
+applyHero();
+
+if (!reduced && pupilStates.length) {
+  var onPointer = function(e){
+    eyePointer = {x: e.clientX, y: e.clientY};
+    if (sittingVisible) {
+      setWalkTarget(e.clientX);
+    } else if (heroEl) {
+      var hr = heroEl.getBoundingClientRect();
+      if (e.clientY >= hr.top && e.clientY <= hr.bottom) setHeroTarget(e.clientX);
+      else heroWalkHome(600);
+    }
+    eyeTargets();
+    startHeroWalk();   /* lisse aussi la tête quand le robot est déjà arrivé */
+  };
+  window.addEventListener('pointermove', onPointer, {passive: true});
+  window.addEventListener('pointerdown', function(e){
+    onPointer(e);
+    /* clic près du robot : il salue (il ne capte pas le clic, les liens
+       sous lui restent donc toujours cliquables) */
+    if (sittingVisible && sittingRobotEl) {
+      var r = sittingRobotEl.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2);
+      var dy = e.clientY - (r.top + r.height / 2);
+      if (dx * dx + dy * dy < 75 * 75) waveRobot();
+    }
+  }, {passive: true});
+  var onPointerEnd = function(e){
+    /* tactile/stylet : le doigt se lève, le regard revient au centre et
+       le robot rentre au centre après une petite pause.
+       Souris : on garde le regard tant qu'elle reste dans la fenêtre. */
+    if (e.pointerType && e.pointerType !== 'mouse') { eyePointer = null; eyeTargets(); walkHome(1800); heroWalkHome(1800); startHeroWalk(); }
+  };
+  window.addEventListener('pointerup', onPointerEnd, {passive: true});
+  window.addEventListener('pointercancel', onPointerEnd, {passive: true});
+  document.documentElement.addEventListener('pointerleave', function(){ eyePointer = null; eyeTargets(); walkHome(0); heroWalkHome(0); startHeroWalk(); });
+  window.addEventListener('blur', function(){ eyePointer = null; eyeTargets(); walkHome(0); heroWalkHome(0); startHeroWalk(); });
+}
+
+/* en-tête : fond lisible dès le scroll, robot assis une fois le hero dépassé */
+function updateHeader(){
+  var y = window.scrollY || 0;
+  if (topbarEl) topbarEl.classList.toggle('is-scrolled', y > 32);
+  var show = y > window.innerHeight * 0.5;
+  if (show !== sittingVisible) {
+    sittingVisible = show;
+    if (sittingRobotEl) sittingRobotEl.classList.toggle('is-visible', show);
+    if (show && eyePointer) setWalkTarget(eyePointer.x);
+    if (!show) { robotTargetX = 0; startWalk(); }
+    /* hero dépassé : le grand robot rentre au centre ; de retour dans le
+       hero avec un curseur immobile, il repart vers lui */
+    if (show) { heroTargetX = 0; startHeroWalk(); }
+    else if (eyePointer && heroEl) {
+      var hr = heroEl.getBoundingClientRect();
+      if (eyePointer.y >= hr.top && eyePointer.y <= hr.bottom) setHeroTarget(eyePointer.x);
+    }
+  }
+  if (!reduced && eyePointer) { eyeTargets(); startHeroWalk(); }
+}
+
+/* salut : bras qui salue, sourire et petit saut */
+var waveTimer = null;
+function waveRobot(){
+  if (!sittingRobotEl) return;
+  sittingRobotEl.classList.add('is-waving');
+  clearTimeout(waveTimer);
+  waveTimer = setTimeout(function(){ sittingRobotEl.classList.remove('is-waving'); }, 950);
+}
+window.addEventListener('scroll', updateHeader, {passive: true});
+window.addEventListener('resize', function(){
+  updateHeader();
+  /* la zone de marche a pu rétrécir : on ramène le robot dedans */
+  if (sittingVisible && !reduced) {
+    var b = walkCenterBounds();
+    var lo = b[0] - window.innerWidth / 2;
+    var hi = b[1] - window.innerWidth / 2;
+    robotTargetX = Math.max(lo, Math.min(hi, robotTargetX));
+    startWalk();
+  }
+  /* idem pour le grand robot : sa zone sûre a pu rétrécir */
+  if (!reduced && heroWrapEl) {
+    var hb = heroBounds();
+    heroTargetX = Math.max(hb[0], Math.min(hb[1], heroTargetX));
+    heroX = Math.max(hb[0], Math.min(hb[1], heroX));
+    applyHero();
+    startHeroWalk();
+  }
+});
+updateHeader();
+
+/* gentle hero parallax on the giant word */
+var heroWord = document.querySelector('.hero-word');
+var robot = document.querySelector('.hero-robot');
+if (!reduced && heroWord) {
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      var y = window.scrollY || 0;
+      if (y < window.innerHeight * 1.2) {
+        heroWord.style.transform = 'translateX(-50%) translateY(' + (y * 0.28) + 'px)';
+        if (robot) robot.style.translate = '0 ' + (y * 0.08) + 'px';
+      }
+      ticking = false;
+    });
+  }, {passive: true});
+}
+</script>
 </body>
 </html>
