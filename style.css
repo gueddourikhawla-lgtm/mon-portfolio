@@ -589,3 +589,16 @@ main, .footer { position: relative; z-index: 1; }
         transition-duration: .01ms !important;
     }
 }
+
+/* 13. AJOUTS CV */
+.soft-skills { margin: 28px 0 0; color: var(--muted); line-height: 1.8; }
+.soft-skills strong { color: var(--text); }
+.subheading { margin: 56px 0 24px; font-size: 1.6rem; }
+.extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 56px; }
+.extras > div { padding: 26px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.extras h3 { font-size: 1.15rem; }
+.extras ul { margin: 0; padding-left: 18px; }
+.extras li, .extras p { color: var(--muted); line-height: 1.8; font-size: .9rem; }
+.extras p { margin: 14px 0 0; }
+.project-info .project-result { padding-left: 12px; border-left: 3px solid var(--accent); color: var(--text); font-size: .84rem; }
+.project-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; color: var(--accent); font-size: .85rem; font-weight: 700; }
