@@ -87,6 +87,42 @@ main,header,section,.wrap{background:transparent!important}
 h1{color:#f8fdff!important}h2{color:#22d3ee!important}h3{color:#a78bfa!important}
 p,li,span,div{color:inherit}
 .card,.sheet{background:linear-gradient(160deg,rgba(11,29,51,.98),rgba(7,20,38,.98))!important;color:#eaf6ff!important;border-color:#164e63!important}
+
+/* Lisibilité complète — Atelier de khulla */
+:root{color-scheme:dark!important;--read:#f4f9ff;--read-soft:#d7e7f5;--read-muted:#b9d2e6;--panel-solid:#071426;--panel-solid-2:#0b1d33}
+html,body{background-color:#030712!important;color:var(--read)!important}
+body{font-size:17px!important;line-height:1.75!important;text-rendering:optimizeLegibility}
+main,header,section,footer,.wrap{background-color:transparent!important;color:var(--read)!important}
+p,li,dd,dt,td,th,figcaption,small,label,span,div{color:var(--read-soft)!important;opacity:1!important}
+strong,b{color:#ffffff!important}
+h1{color:#ffffff!important;text-shadow:0 2px 18px rgba(34,211,238,.35)!important}
+h2{color:#67e8f9!important}
+h3,h4{color:#c4b5fd!important}
+a{color:#67e8f9!important;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover,a:focus-visible{color:#6ee7b7!important}
+.card,.sheet{background:linear-gradient(160deg,var(--panel-solid-2),var(--panel-solid))!important;color:var(--read)!important;border-color:#1e5f7a!important;box-shadow:0 18px 45px rgba(0,0,0,.5)!important}
+.card p,.sheet p,.card li,.sheet li{color:var(--read-soft)!important}
+.tech{color:#a5f3fc!important;opacity:1!important;font-weight:700!important}
+.k{color:#ffffff!important;background:rgba(167,139,250,.16)!important;border-left:5px solid #a78bfa!important;padding:12px 16px!important;border-radius:0 14px 14px 0!important}
+.note{background:#052e2b!important;color:#6ee7b7!important;border-color:#34d399!important}
+.msg{color:#6ee7b7!important}
+.play,#scene{background:#04101f!important;color:var(--read)!important;border-color:#164e63!important}
+.sign{background:var(--panel-solid-2)!important;color:#ffffff!important;border:1px solid #164e63!important}
+.alarm{background:rgba(167,139,250,.3)!important;color:#ffffff!important}
+.chips span{background:#0b1d33!important;color:#e0f2fe!important;border-color:#22d3ee!important}
+.menu button,.cases button{background:#0b1d33!important;color:#f4f9ff!important;border-color:#1e5f7a!important;box-shadow:none!important}
+.menu button[aria-pressed=true],.cases button[aria-pressed=true]{background:linear-gradient(135deg,#a78bfa,#22d3ee)!important;color:#03131f!important;border-color:#67e8f9!important}
+button,.btn{background:linear-gradient(135deg,#22d3ee,#67e8f9)!important;color:#02131f!important;border-color:#67e8f9!important}
+button:disabled{opacity:.68!important;color:#e2e8f0!important;background:#164e63!important;border-color:#155e75!important}
+.chain li{background:#0b1d33!important;color:#e0f2fe!important;border-color:#1e5f7a!important;opacity:1!important}
+.chain li.on{background:#052e2b!important;color:#d1fae5!important;border-color:#34d399!important}
+.chain li.now{background:#2e1065!important;color:#ffffff!important;border-color:#a78bfa!important}
+.path{border-left-color:#34d399!important}.path li{color:var(--read-soft)!important}
+pre,code{background:#020617!important;color:#a5f3fc!important;border-color:#164e63!important;opacity:1!important}
+pre{box-shadow:inset 0 0 0 1px rgba(34,211,238,.12)!important}
+::marker{color:#34d399!important}
+::selection{background:#22d3ee!important;color:#02131f!important}
+@media(max-width:760px){body{font-size:16.5px!important;line-height:1.72!important}}
 </style></head>
 <body><main class="wrap" style="padding:30px 0 60px">
 <p><a href="../index.html#electrovanne">← Retour à Atelier de khulla</a></p>
