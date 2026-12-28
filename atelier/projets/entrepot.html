@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robots d’entrepôt | Khawla Gueddouri</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22304a;--cream:#fff8ea;--coral:#ff6b57;--sun:#ffc93c;--teal:#12a594;--t:'Baloo 2',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream) radial-gradient(#e8ddc4 1.4px,transparent 1.6px) 0 0/24px 24px;color:var(--ink);font:17px/1.65 Nunito,system-ui,sans-serif}
+.wrap{width:min(1060px,100% - 32px);margin:auto}
+h1,h2,h3{font-family:var(--t);line-height:1.15;margin:0 0 12px}
+h1{font-size:clamp(2.6rem,7vw,5rem)}h2{font-size:clamp(2rem,4.5vw,3rem)}
+section{padding:72px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding:18px 0;font-weight:700}
+a{color:inherit}nav a{text-decoration:none;margin-right:14px}
+button,.btn{font:700 1rem Nunito,system-ui,sans-serif;color:var(--ink);background:var(--sun);border:2.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button:active,.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;min-height:78vh;padding:30px 0}
+.note{display:inline-block;background:#fff3a6;padding:6px 14px;transform:rotate(-2deg);box-shadow:2px 4px 8px #0002;font-weight:700}
+#bot{width:100%;max-width:300px;margin:auto;display:block}
+#say{min-height:3.4em;text-align:center;font-weight:700}
+body.off{background-color:#1d2438;background-image:none;color:#e9ecf5}
+body.off .note{color:#22304a}
+body{transition:background-color .6s,color .6s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.card,.sheet{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);padding:22px}
+.play{position:relative;height:190px;border-radius:14px;background:#eef8f6;overflow:hidden;margin:12px 0;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.play svg{width:100%;height:100%}
+.msg{font-weight:700;min-height:1.7em;margin:10px 0 0;color:#0b7468}
+.k{font-weight:700;border-left:5px solid var(--coral);padding-left:12px}
+.tech{font-size:.85rem;opacity:.75}
+.sign{font-size:3rem;background:#fff;box-shadow:none;padding:6px 14px}
+.big{font-size:5rem;line-height:1}
+.alarm{background:#ffd9d3;animation:shake .25s infinite}
+@keyframes shake{50%{transform:translateX(4px)}}
+input[type=range]{width:75%;accent-color:var(--coral)}
+.path{list-style:none;margin:0;padding:0 0 0 34px;border-left:5px solid var(--teal)}
+.path li{position:relative;margin-bottom:22px}
+.path li::before{content:'';position:absolute;left:-48px;top:22px;width:18px;height:18px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--cream);border:2px solid var(--ink);border-radius:30px;padding:3px 12px;font-size:.9rem}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.menu{display:flex;flex-wrap:wrap;gap:10px}.menu button,.cases button{background:#fff}
+.menu button[aria-pressed=true],.cases button[aria-pressed=true]{background:var(--sun)}
+.cases,.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#scene{display:block;width:100%;height:auto;border-radius:16px;border:2.5px solid var(--ink)}
+#desc h4{font-family:var(--t);font-size:1.15rem;margin:14px 0 2px}#desc p{margin:0}
+.chain{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chain li{flex:1 1 120px;border:2.5px solid var(--ink);border-radius:12px;padding:6px;text-align:center;font-weight:700;opacity:.4}
+.chain li.on{opacity:1;background:#c9efe8}.chain li.now{background:var(--sun)}
+#txt{min-height:3.4em;font-weight:700;font-size:1.15rem}
+pre{background:#22304a;color:#fff8ea;padding:16px;border-radius:14px;overflow-x:auto;font-size:.85rem}
+.sheet{margin-top:28px}
+</style></head>
+<body><main class="wrap" style="padding:30px 0 60px">
+<p><a href="../index.html#entrepot">← Retour à l'atelier</a></p>
+<h1>🏭 Robots d’entrepôt</h1><p class="tech">Unity · C# · 2026</p><p class="k">2 robots, 1 trajet partagé, aucun conflit dans la simulation</p>
+<p><a class="btn" href="../index.html#entrepot">▶ Essayer les cas</a> <a class="btn" id="gh" target="_blank" rel="noopener" hidden>Code sur GitHub ↗</a></p>
+<div class="card"><h2 style="font-size:1.5rem;margin-top:28px">Le contexte</h2><p>Dans un entrepôt, plusieurs robots partagent les mêmes passages et risquent de se bloquer.</p><h2 style="font-size:1.5rem;margin-top:28px">L'objectif</h2><p>Faire circuler deux robots entre les étagères sur un même trajet sans qu&#x27;ils se gênent.</p><h2 style="font-size:1.5rem;margin-top:28px">Comment ça fonctionne</h2><p>Avant de passer, un robot réserve le trajet. L&#x27;autre attend qu&#x27;il soit libéré, puis le réserve à son tour.</p><h2 style="font-size:1.5rem;margin-top:28px">Les outils</h2><p>Unity pour l&#x27;environnement virtuel, C# pour le comportement des robots.</p><h2 style="font-size:1.5rem;margin-top:28px">Limites et pistes</h2><p>La démonstration porte sur deux robots et un trajet. Avec plus de robots, il faudrait une file d&#x27;attente et éviter les blocages mutuels.</p></div>
+<section><h2>Les cas, étape par étape</h2><div class="card sheet"><h3>Trajet libre</h3><ol><li>Le robot A veut emprunter le couloir.</li><li>Le couloir est libre : A le réserve.</li><li>A traverse.</li><li>A sort et libère le couloir.</li></ol></div><div class="card sheet"><h3>Trajet occupé</h3><ol><li>B demande le couloir pendant que A y est.</li><li>Refusé : déjà réservé par A. B attend.</li><li>A termine son passage.</li><li>Couloir libéré : B le réserve et passe.</li></ol></div><div class="card sheet"><h3>Demande simultanée</h3><ol><li>A et B arrivent en même temps.</li><li>Une seule réservation est acceptée : la première traitée (A).</li><li>A passe, B patiente.</li><li>A libère, puis B passe.</li></ol></div></section>
+<div class="card"><h2>Comment le refaire</h2><ol><li>Construire l’entrepôt dans Unity : sol, étagères, deux robots.</li><li>Définir des points de passage pour chaque robot.</li><li>Créer un gestionnaire qui sait qui occupe le couloir.</li><li>Avant d’entrer, chaque robot demande la réservation ; sinon il attend.</li><li>Libérer la réservation à la sortie et tester les arrivées simultanées.</li></ol>
+<h3>Exemple simplifié (ce n'est pas le code du projet)</h3><pre><code>Robot proprietaire = null;
+
+public bool Reserver(Robot r) {
+    if (proprietaire != null &amp;&amp; proprietaire != r) return false;
+    proprietaire = r;
+    return true;
+}
+public void Liberer(Robot r) {
+    if (proprietaire == r) proprietaire = null;
+}</code></pre></div>
+</main>
+<script src="../depots.js"></script>
+<script>const u=(window.DEPOTS||{})["entrepot"];if(u){const a=document.getElementById('gh');a.href=u;a.hidden=false;}</script>
+</body></html>

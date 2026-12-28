@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Évitement d’obstacles | Khawla Gueddouri</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22304a;--cream:#fff8ea;--coral:#ff6b57;--sun:#ffc93c;--teal:#12a594;--t:'Baloo 2',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream) radial-gradient(#e8ddc4 1.4px,transparent 1.6px) 0 0/24px 24px;color:var(--ink);font:17px/1.65 Nunito,system-ui,sans-serif}
+.wrap{width:min(1060px,100% - 32px);margin:auto}
+h1,h2,h3{font-family:var(--t);line-height:1.15;margin:0 0 12px}
+h1{font-size:clamp(2.6rem,7vw,5rem)}h2{font-size:clamp(2rem,4.5vw,3rem)}
+section{padding:72px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding:18px 0;font-weight:700}
+a{color:inherit}nav a{text-decoration:none;margin-right:14px}
+button,.btn{font:700 1rem Nunito,system-ui,sans-serif;color:var(--ink);background:var(--sun);border:2.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button:active,.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;min-height:78vh;padding:30px 0}
+.note{display:inline-block;background:#fff3a6;padding:6px 14px;transform:rotate(-2deg);box-shadow:2px 4px 8px #0002;font-weight:700}
+#bot{width:100%;max-width:300px;margin:auto;display:block}
+#say{min-height:3.4em;text-align:center;font-weight:700}
+body.off{background-color:#1d2438;background-image:none;color:#e9ecf5}
+body.off .note{color:#22304a}
+body{transition:background-color .6s,color .6s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.card,.sheet{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);padding:22px}
+.play{position:relative;height:190px;border-radius:14px;background:#eef8f6;overflow:hidden;margin:12px 0;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.play svg{width:100%;height:100%}
+.msg{font-weight:700;min-height:1.7em;margin:10px 0 0;color:#0b7468}
+.k{font-weight:700;border-left:5px solid var(--coral);padding-left:12px}
+.tech{font-size:.85rem;opacity:.75}
+.sign{font-size:3rem;background:#fff;box-shadow:none;padding:6px 14px}
+.big{font-size:5rem;line-height:1}
+.alarm{background:#ffd9d3;animation:shake .25s infinite}
+@keyframes shake{50%{transform:translateX(4px)}}
+input[type=range]{width:75%;accent-color:var(--coral)}
+.path{list-style:none;margin:0;padding:0 0 0 34px;border-left:5px solid var(--teal)}
+.path li{position:relative;margin-bottom:22px}
+.path li::before{content:'';position:absolute;left:-48px;top:22px;width:18px;height:18px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--cream);border:2px solid var(--ink);border-radius:30px;padding:3px 12px;font-size:.9rem}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.menu{display:flex;flex-wrap:wrap;gap:10px}.menu button,.cases button{background:#fff}
+.menu button[aria-pressed=true],.cases button[aria-pressed=true]{background:var(--sun)}
+.cases,.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#scene{display:block;width:100%;height:auto;border-radius:16px;border:2.5px solid var(--ink)}
+#desc h4{font-family:var(--t);font-size:1.15rem;margin:14px 0 2px}#desc p{margin:0}
+.chain{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chain li{flex:1 1 120px;border:2.5px solid var(--ink);border-radius:12px;padding:6px;text-align:center;font-weight:700;opacity:.4}
+.chain li.on{opacity:1;background:#c9efe8}.chain li.now{background:var(--sun)}
+#txt{min-height:3.4em;font-weight:700;font-size:1.15rem}
+pre{background:#22304a;color:#fff8ea;padding:16px;border-radius:14px;overflow-x:auto;font-size:.85rem}
+.sheet{margin-top:28px}
+</style></head>
+<body><main class="wrap" style="padding:30px 0 60px">
+<p><a href="../index.html#obstacles">← Retour à l'atelier</a></p>
+<h1>🤖 Évitement d’obstacles</h1><p class="tech">ROS 2 · Gazebo · OpenCV · 2026</p><p class="k">Détection en temps réel à ≈ 33 FPS, évitement en simulation</p>
+<p><a class="btn" href="../index.html#obstacles">▶ Essayer les cas</a> <a class="btn" id="gh" target="_blank" rel="noopener" hidden>Code sur GitHub ↗</a></p>
+<div class="card"><h2 style="font-size:1.5rem;margin-top:28px">Le contexte</h2><p>Un robot mobile qui se déplace seul rencontre des objets sur son chemin. Ce projet se déroule en simulation, ce qui permet d&#x27;essayer sans abîmer de matériel.</p><h2 style="font-size:1.5rem;margin-top:28px">L'objectif</h2><p>Détecter les obstacles avec la caméra et les éviter en temps réel pour continuer le déplacement.</p><h2 style="font-size:1.5rem;margin-top:28px">Comment ça fonctionne</h2><p>La caméra envoie des images au programme. OpenCV cherche les obstacles, le robot décide s&#x27;il va tout droit ou s&#x27;il tourne, puis reçoit une commande de vitesse. Ce cycle recommence à chaque image.</p><h2 style="font-size:1.5rem;margin-top:28px">Les outils</h2><p>ROS 2 pour faire communiquer les parties du robot, Gazebo pour simuler le monde, OpenCV pour analyser les images.</p><h2 style="font-size:1.5rem;margin-top:28px">Limites et pistes</h2><p>La lumière, les ombres et les textures peuvent tromper la vision. Une piste : ajouter un capteur de distance.</p></div>
+<section><h2>Les cas, étape par étape</h2><div class="card sheet"><h3>Voie libre</h3><ol><li>La caméra filme devant le robot.</li><li>OpenCV ne trouve rien dans la zone centrale.</li><li>Décision : continuer tout droit.</li><li>Le robot reçoit une vitesse linéaire, sans rotation.</li></ol></div><div class="card sheet"><h3>Obstacle en face</h3><ol><li>La caméra voit une caisse devant.</li><li>La détection repère une forme au centre de l’image.</li><li>Décision : ralentir et tourner.</li><li>Le robot contourne puis reprend son chemin.</li></ol></div><div class="card sheet"><h3>Obstacle à droite</h3><ol><li>Une caisse apparaît sur la droite du robot.</li><li>La détection la place dans le tiers droit de l’image.</li><li>Décision : se décaler vers la gauche.</li><li>Le robot passe sans toucher la caisse.</li></ol></div></section>
+<div class="card"><h2>Comment le refaire</h2><ol><li>Créer dans Gazebo un robot avec une caméra et quelques obstacles.</li><li>Écrire un nœud ROS 2 qui lit les images.</li><li>Avec OpenCV, isoler les obstacles et mesurer leur position (gauche, centre, droite).</li><li>Publier la vitesse sur le topic /cmd_vel.</li><li>Tester plusieurs positions d’obstacles et ajuster les seuils.</li></ol>
+<h3>Exemple simplifié (ce n'est pas le code du projet)</h3><pre><code># centre = part de pixels &quot;obstacle&quot; au milieu de l&#x27;image
+cmd = Twist()
+if centre &gt; 0.20:          # seuil à régler
+    cmd.angular.z = 0.6 if gauche &lt; droite else -0.6
+else:
+    cmd.linear.x = 0.2
+publisher.publish(cmd)</code></pre></div>
+</main>
+<script src="../depots.js"></script>
+<script>const u=(window.DEPOTS||{})["obstacles"];if(u){const a=document.getElementById('gh');a.href=u;a.hidden=false;}</script>
+</body></html>

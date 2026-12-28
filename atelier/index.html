@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'atelier de Khawla</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22304a;--cream:#fff8ea;--coral:#ff6b57;--sun:#ffc93c;--teal:#12a594;--t:'Baloo 2',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream) radial-gradient(#e8ddc4 1.4px,transparent 1.6px) 0 0/24px 24px;color:var(--ink);font:17px/1.65 Nunito,system-ui,sans-serif}
+.wrap{width:min(1060px,100% - 32px);margin:auto}
+h1,h2,h3{font-family:var(--t);line-height:1.15;margin:0 0 12px}
+h1{font-size:clamp(2.6rem,7vw,5rem)}h2{font-size:clamp(2rem,4.5vw,3rem)}
+section{padding:72px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding:18px 0;font-weight:700}
+a{color:inherit}nav a{text-decoration:none;margin-right:14px}
+button,.btn{font:700 1rem Nunito,system-ui,sans-serif;color:var(--ink);background:var(--sun);border:2.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button:active,.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;min-height:78vh;padding:30px 0}
+.note{display:inline-block;background:#fff3a6;padding:6px 14px;transform:rotate(-2deg);box-shadow:2px 4px 8px #0002;font-weight:700}
+#bot{width:100%;max-width:300px;margin:auto;display:block}
+#say{min-height:3.4em;text-align:center;font-weight:700}
+body.off{background-color:#1d2438;background-image:none;color:#e9ecf5}
+body.off .note{color:#22304a}
+body{transition:background-color .6s,color .6s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.card,.sheet{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:22px;box-shadow:7px 7px 0 var(--ink);padding:22px}
+.play{position:relative;height:190px;border-radius:14px;background:#eef8f6;overflow:hidden;margin:12px 0;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.play svg{width:100%;height:100%}
+.msg{font-weight:700;min-height:1.7em;margin:10px 0 0;color:#0b7468}
+.k{font-weight:700;border-left:5px solid var(--coral);padding-left:12px}
+.tech{font-size:.85rem;opacity:.75}
+.sign{font-size:3rem;background:#fff;box-shadow:none;padding:6px 14px}
+.big{font-size:5rem;line-height:1}
+.alarm{background:#ffd9d3;animation:shake .25s infinite}
+@keyframes shake{50%{transform:translateX(4px)}}
+input[type=range]{width:75%;accent-color:var(--coral)}
+.path{list-style:none;margin:0;padding:0 0 0 34px;border-left:5px solid var(--teal)}
+.path li{position:relative;margin-bottom:22px}
+.path li::before{content:'';position:absolute;left:-48px;top:22px;width:18px;height:18px;border-radius:50%;background:var(--sun);border:3px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--cream);border:2px solid var(--ink);border-radius:30px;padding:3px 12px;font-size:.9rem}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.menu{display:flex;flex-wrap:wrap;gap:10px}.menu button,.cases button{background:#fff}
+.menu button[aria-pressed=true],.cases button[aria-pressed=true]{background:var(--sun)}
+.cases,.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#scene{display:block;width:100%;height:auto;border-radius:16px;border:2.5px solid var(--ink)}
+#desc h4{font-family:var(--t);font-size:1.15rem;margin:14px 0 2px}#desc p{margin:0}
+.chain{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chain li{flex:1 1 120px;border:2.5px solid var(--ink);border-radius:12px;padding:6px;text-align:center;font-weight:700;opacity:.4}
+.chain li.on{opacity:1;background:#c9efe8}.chain li.now{background:var(--sun)}
+#txt{min-height:3.4em;font-weight:700;font-size:1.15rem}
+pre{background:#22304a;color:#fff8ea;padding:16px;border-radius:14px;overflow-x:auto;font-size:.85rem}
+.sheet{margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header style="padding:40px 0 10px"><span class="note">L'atelier de Khawla 🔧</span>
+<h1>Jouez avec mes projets</h1>
+<p>Choisissez un projet, puis un cas. Avancez étape par étape pour comprendre ce qui se passe.</p></header>
+<nav class="menu" id="menu" aria-label="Projets"></nav>
+<main>
+<article class="card" style="margin-top:28px">
+<h2 id="name"></h2><p class="tech" id="meta"></p><p class="k" id="res"></p>
+<p><a class="btn" id="page">Page détaillée →</a> <a class="btn" id="gh" target="_blank" rel="noopener" hidden>Code sur GitHub ↗</a></p><div id="desc"></div><h3>1. Essayez un cas</h3><div class="cases" id="cases"></div>
+<canvas id="scene" width="800" height="420" role="img" aria-label="Scène animée du cas choisi"></canvas>
+<ol class="chain" id="chain"></ol>
+<p id="txt" aria-live="polite"></p>
+<div class="ctrl"><button type="button" id="prev">← Précédent</button><button type="button" id="next">Étape suivante →</button><button type="button" id="auto">▶ Tout jouer</button></div>
+<p class="tech">Simulation illustrative : elle explique le principe et ne fait pas tourner le projet réel. Les points « À prévoir » sont des pistes d'amélioration.</p>
+</article>
+<div class="sheet"><h3>2. Comment le refaire</h3><ol id="how"></ol>
+<h3>Un extrait pour comprendre</h3><p class="tech">Exemple simplifié, à adapter : ce n'est pas le code du projet.</p><pre><code id="code"></code></pre></div>
+<section><div class="card"><h3>Mes sites qui expliquent</h3><p><a href="https://hub-rl.vercel.app" target="_blank" rel="noopener">Les concepts du machine learning ↗</a><br><a href="https://hub-sma.vercel.app" target="_blank" rel="noopener">Les systèmes multi-agents ↗</a></p></div>
+<p style="text-align:center;margin-top:36px"><a class="btn" href="mailto:gueddourikhawla@gmail.com">M'écrire</a> <a class="btn" href="https://www.linkedin.com/in/khawla-gueddouri-365893252/" target="_blank" rel="noopener">LinkedIn</a></p></section>
+</main>
+</div>
+<script src="depots.js"></script>
+<script>
+const SLUGS=["obstacles", "entrepot", "somnolence", "panneaux", "electrovanne", "gaz", "rfid", "parking"];
+const DESC=[["Un robot mobile qui se déplace seul rencontre des objets sur son chemin. Ce projet se déroule en simulation, ce qui permet d'essayer sans abîmer de matériel.", "Détecter les obstacles avec la caméra et les éviter en temps réel pour continuer le déplacement.", "La caméra envoie des images au programme. OpenCV cherche les obstacles, le robot décide s'il va tout droit ou s'il tourne, puis reçoit une commande de vitesse. Ce cycle recommence à chaque image.", "ROS 2 pour faire communiquer les parties du robot, Gazebo pour simuler le monde, OpenCV pour analyser les images.", "La lumière, les ombres et les textures peuvent tromper la vision. Une piste : ajouter un capteur de distance."], ["Dans un entrepôt, plusieurs robots partagent les mêmes passages et risquent de se bloquer.", "Faire circuler deux robots entre les étagères sur un même trajet sans qu'ils se gênent.", "Avant de passer, un robot réserve le trajet. L'autre attend qu'il soit libéré, puis le réserve à son tour.", "Unity pour l'environnement virtuel, C# pour le comportement des robots.", "La démonstration porte sur deux robots et un trajet. Avec plus de robots, il faudrait une file d'attente et éviter les blocages mutuels."], ["La fatigue au volant est dangereuse, et le conducteur ne la remarque pas toujours. Ce projet est mon PFA.", "Surveiller le conducteur pendant la conduite et l'alerter quand il montre des signes de fatigue.", "La caméra observe le visage. MediaPipe en repère les points, le programme suit les yeux et mesure le temps. Une fermeture prolongée déclenche une alerte sonore.", "Python, OpenCV, MediaPipe et Raspberry Pi.", "Lunettes de soleil, obscurité ou tête tournée peuvent gêner la détection. Piste : une caméra infrarouge."], ["Un véhicule intelligent doit comprendre la signalisation, avec peu de puissance de calcul.", "Créer un modèle d'IA léger, pensé pour fonctionner sur un système embarqué.", "L'image d'un panneau est préparée, puis le modèle calcule un score pour chacune des 43 classes du jeu GTSRB. La classe au score le plus élevé est la réponse.", "TensorFlow Lite et le jeu de données GTSRB.", "L'accuracy est mesurée sur ce jeu de données : la route réelle (flou, nuit, pluie) peut être plus difficile."], ["Une fuite d'eau peut passer longtemps inaperçue.", "Repérer un écart anormal dans la consommation et commander l'électrovanne.", "Le système compare ce qu'il mesure à ce qui est attendu. Si l'écart est anormal, il commande la vanne. La solution est simulée.", "ESP32 et le simulateur Wokwi.", "Il reste à tester sur une vraie canalisation et à distinguer une fuite d'une forte consommation."], ["Une fuite de gaz est un danger, surtout quand personne n'est sur place.", "Surveiller la présence de gaz et envoyer une alerte à distance.", "Le capteur MQ mesure l'air. L'ESP32 compare la valeur à un seuil et, s'il est dépassé, transmet l'alerte par MQTT pour l'envoi d'un e-mail et d'un SMS.", "ESP32, capteurs MQ et MQTT.", "Les capteurs MQ doivent chauffer et être calibrés. L'alerte à distance dépend du réseau."], ["Savoir qui est entré, et quand, est utile pour la sécurité d'un local.", "Contrôler l'accès par badge et garder une trace de chaque entrée.", "Le lecteur lit le badge, la carte vérifie son identifiant, puis l'entrée est enregistrée avec la date et l'heure.", "RFID, ESP32/Arduino et Excel.", "Certains badges RFID peuvent être copiés. Piste : ajouter un code en plus du badge."], ["Ouvrir une barrière à la main fait perdre du temps à l'entrée d'un parking.", "Ouvrir automatiquement à l'arrivée d'un véhicule, puis refermer.", "Un capteur détecte le véhicule, la barrière s'ouvre, puis se referme après une temporisation.", "Arduino Uno.", "La fermeture doit tenir compte d'un véhicule encore présent sous la barrière."]],LABELS=["Le contexte", "L'objectif", "Comment ça fonctionne", "Les outils", "Limites et pistes"];
+// Scènes dessinées (800 x 420). v = étape continue (0 à 3), c = cas, t = temps en secondes
+let X;
+const key=(v,a)=>{const i=Math.min(Math.floor(v),a.length-2);return a[i]+(a[i+1]-a[i])*(v-i);};
+const R=(x,y,w,h,f,r=0)=>{X.fillStyle=f;X.beginPath();X.roundRect(x,y,w,h,r);X.fill();};
+const O=(x,y,r,f,ry=r)=>{X.fillStyle=f;X.beginPath();X.ellipse(x,y,r,ry,0,0,7);X.fill();};
+const L=(pts,col,w=2)=>{X.strokeStyle=col;X.lineWidth=w;X.lineCap=X.lineJoin='round';X.beginPath();pts.forEach((p,i)=>i?X.lineTo(...p):X.moveTo(...p));X.stroke();};
+const T=(s,x,y,f='#fff',size=16,al='center')=>{X.fillStyle=f;X.font=`700 ${size}px system-ui,sans-serif`;X.textAlign=al;X.textBaseline='middle';X.fillText(s,x,y);};
+const G=(y0,y1,a,b)=>{const g=X.createLinearGradient(0,y0,0,y1);g.addColorStop(0,a);g.addColorStop(1,b);return g;};
+const tag=(s,x,y,col='#0f766e')=>{X.font='700 15px system-ui,sans-serif';const w=X.measureText(s).width+22;R(x-w/2,y-14,w,28,col,14);T(s,x,y+1,'#fff',15);};
+const shadow=(x,y,w)=>O(x,y,w,'rgba(0,0,0,.28)',w*.28);
+function bot(x,y,col,ang=0){X.save();X.translate(x,y);X.rotate(ang);R(-32,-24,66,52,'rgba(0,0,0,.25)',12);
+ [-30,8].forEach(a=>{R(a,-33,24,10,'#111827',4);R(a,23,24,10,'#111827',4);});
+ R(-36,-26,72,52,col,12);R(-24,-16,36,32,'#1f2937',8);O(-6,0,11,'#374151');O(-6,0,4,'#67e8f9');R(26,-12,10,24,'#0f172a',3);O(34,-6,3,'#67e8f9');O(34,6,3,'#67e8f9');X.restore();}
+function crate(x,y){R(x-24,y-20,56,56,'rgba(0,0,0,.25)',4);R(x-28,y-28,56,56,'#b7793e',4);L([[x-28,y-28],[x+28,y+28]],'#8a5a2b',5);L([[x+28,y-28],[x-28,y+28]],'#8a5a2b',5);X.strokeStyle='#6b431e';X.lineWidth=4;X.strokeRect(x-28,y-28,56,56);}
+
+const SCENES=[
+// 1. évitement d'obstacles : salle vue de dessus + image de la caméra
+(c,v,t)=>{R(0,0,800,420,'#8d949c');for(let x=0;x<800;x+=50)L([[x,0],[x,420]],'#848b93');for(let y=0;y<420;y+=50)L([[0,y],[800,y]],'#848b93');
+ R(0,0,800,34,'#5b6470');R(0,386,800,34,'#5b6470');
+ const box=[null,[470,240],[470,325]][c];const x=key(v,[90,240,450,710]);
+ const y=key(v,[[240,240,240,240],[240,240,130,240],[240,240,150,215]][c]);
+ const ang=key(v,[[0,0,0,0],[0,0,-.45,.3],[0,0,-.3,.15]][c]);
+ X.fillStyle='rgba(103,232,249,.22)';X.beginPath();X.moveTo(x+30,y);X.arc(x+30,y,190,ang-.42,ang+.42);X.fill();
+ if(box)crate(...box);bot(x,y,'#f59e0b',ang);
+ R(560,46,226,132,'#0f172a',10);R(568,54,210,98,G(54,152,'#64748b','#cbd5e1'),4);
+ L([[640,152],[665,90]],'#475569');L([[706,152],[681,90]],'#475569');
+ if(box&&x<box[0]-40){const s=20+(x-90)/9,bx=c==2?738:673;R(bx-s/2,112-s/2,s,s,'#b7793e');if(v>=.6){X.strokeStyle='#22c55e';X.lineWidth=3;X.strokeRect(bx-s/2-6,112-s/2-6,s+12,s+12);}}
+ T('Caméra du robot · ≈ 33 FPS',673,165,'#94a3b8',13);},
+// 2. entrepôt
+(c,v,t)=>{R(0,0,800,420,'#a8a29e');for(let x=0;x<800;x+=80)L([[x,0],[x,420]],'#9d9691');
+ const shelf=y=>{for(let x=40;x<760;x+=150){R(x+6,y+8,120,70,'rgba(0,0,0,.2)');R(x,y,120,70,'#475569',4);[0,1,2].forEach(k=>R(x+8+k*37,y+10,32,50,['#c08552','#d4a373','#a47148'][(k+x/150|0)%3],3));}};
+ shelf(20);shelf(330);R(0,150,800,120,'#78716c');X.setLineDash([22,16]);L([[0,154],[800,154]],'#facc15',4);L([[0,266],[800,266]],'#facc15',4);X.setLineDash([]);
+ const A=[[[70,210],[190,210],[450,210],[730,210]],[[340,210],[500,210],[730,120],[730,120]],[[80,210],[190,210],[520,210],[730,120]]][c];
+ const B=[null,[[730,210],[640,210],[640,210],[80,210]],[[720,210],[640,210],[640,210],[120,210]]][c];
+ const busy=c==1?v<2.5:v>.5&&v<2.5;R(382,116,36,30,'#1f2937',6);O(400,131,9,busy?'#ef4444':'#22c55e');
+ const pos=P=>[key(v,P.map(p=>p[0])),key(v,P.map(p=>p[1]))];
+ let [ax,ay]=pos(A);bot(ax,ay,'#f59e0b');tag('Robot A',ax,ay-46,'#b45309');
+ if(B){let [bx,by]=pos(B);bot(bx,by,'#8b5cf6',Math.PI);tag(v>.5&&v<2.5?'B attend':'Robot B',bx,by+48,'#6d28d9');}
+ tag(busy?'Couloir réservé':'Couloir libre',400,300,busy?'#b91c1c':'#15803d');},
+// 3. somnolence : habitacle vu par la caméra
+(c,v,t)=>{R(0,0,800,420,G(0,420,'#1e293b','#0f172a'));R(60,30,300,180,G(30,210,'#38537a','#f0a36b'),18);R(440,30,300,180,G(30,210,'#38537a','#f0a36b'),18);
+ for(let k=0;k<4;k++){const x=((k*190-t*120)%760+760)%760+20;R(x,175,60,35,'#1f3a2e',14);}
+ R(350,0,100,420,'#111827');R(310,110,180,300,'#334155',60);
+ const turn=c==3?key(v,[0,1,1,1]):0,hx=400+turn*55,closed=c==1?(v>1.5&&v<2.5):c==2?v>.6:false,hy=215+(c==2?key(v,[0,0,22,6]):0);
+ R(310,300,180,130,'#2563eb',50);R(hx-28,hy+60,56,50,'#c98e68');O(hx,hy-18,82,'#3b2314',92);O(hx,hy,68,'#e0a57d',84);O(hx,hy-62,70,'#3b2314',30);
+ [-28,28].forEach(d=>{const ex=hx+d*(1-turn*.5)+turn*35,ey=hy-12;L([[ex-15,ey-18],[ex+15,ey-20]],'#3b2314',5);if(closed)L([[ex-12,ey],[ex+12,ey]],'#422',4);else{O(ex,ey,12,'#fff',8);O(ex,ey,5,'#2b1a10');}});
+ L([[hx+turn*40,hy],[hx-6+turn*55,hy+26],[hx+4+turn*45,hy+28]],'#b57a55',3);if(c==4&&v>.6){O(hx,hy+46,18,'#5b1a1a',24);O(hx,hy+58,10,'#c2555f',7);}else L([[hx-20+turn*35,hy+48],[hx+20+turn*35,hy+48]],'#8f3f3f',5);
+ X.strokeStyle='#0b0f19';X.lineWidth=30;X.beginPath();X.arc(400,500,160,3.5,5.9);X.stroke();
+ if(v>.5&&!(c==3&&v>.8)){X.strokeStyle='#22d3ee';X.lineWidth=2;X.strokeRect(hx-90,hy-90,180,185);for(let k=0;k<28;k++)O(hx+Math.cos(k/28*6.28)*66,hy+Math.sin(k/28*6.28)*80,2,'#22d3ee');}
+ const al=c>=2&&v>2.4;const yawn=c==4&&v>.6,lost=c==3&&v>.8;tag(lost?'Visage non détecté':yawn?'Bâillement':closed?'Yeux fermés':'Yeux ouverts',400,28,lost||yawn?'#b45309':closed?'#b91c1c':'#15803d');
+ const dur=c>=2?key(v,[0,0,1.8,1.9]):c==1?(closed?.2:0):0;R(590,240,180,70,'rgba(0,0,0,.6)',10);T(c==3?'Visage absent':c==4?'Bouche ouverte':'Yeux fermés',680,258,'#cbd5e1',13);T(dur.toFixed(1)+' s',680,288,al?'#f87171':'#fff',26);
+ if(al&&Math.sin(t*12)>0){X.strokeStyle='#ef4444';X.lineWidth=16;X.strokeRect(8,8,784,404);tag('ALERTE SONORE',140,280,'#dc2626');}},
+// 4. panneaux : route + analyse
+(c,v,t)=>{R(0,0,800,420,G(0,230,c==1?'#94a3b8':'#60a5fa','#dbeafe'));R(0,230,800,190,'#4d7c3a');
+ X.fillStyle='#4b5563';X.beginPath();X.moveTo(225,230);X.lineTo(295,230);X.lineTo(520,420);X.lineTo(0,420);X.fill();X.setLineDash([26,22]);X.lineDashOffset=-t*60;L([[260,235],[260,420]],'#f8fafc',6);X.setLineDash([]);
+ const sign=(x,y,s)=>{X.save();X.translate(x,y);X.scale(s,s);R(-5,40,10,120,'#6b7280');
+  if(c==2){R(-60,-55,120,110,'#e5e7eb',8);R(-52,-47,104,94,'#fde68a',4);X.fillStyle='#d97706';[-28,28].forEach(d=>{X.beginPath();X.moveTo(d-18,-2);X.lineTo(d,-40);X.lineTo(d+10,-6);X.fill();});O(0,8,38,'#f59e0b',32);[-14,14].forEach(d=>O(d,2,5,'#1f2937'));O(0,18,5,'#7c2d12');}
+  else{X.beginPath();for(let k=0;k<8;k++){const a=Math.PI/8+k*Math.PI/4;X.lineTo(Math.cos(a)*58,Math.sin(a)*58);}X.closePath();X.fillStyle='#dc2626';X.fill();X.strokeStyle='#fff';X.lineWidth=5;X.stroke();T('STOP',0,2,'#fff',32);}X.restore();};
+ X.filter=c==1?'blur(6px) brightness(.7)':'none';sign(390,150,.95);X.filter='none';
+ R(500,30,276,360,'rgba(15,23,42,.93)',14);T('Analyse',638,54,'#fff',18);
+ if(v>.5){R(596,74,84,84,'#e2e8f0',6);X.save();X.beginPath();X.rect(596,74,84,84);X.clip();X.filter=c==1?'blur(4px)':'none';sign(638,116,.62);X.restore();T('image redimensionnée',638,174,'#94a3b8',13);}
+ if(v>1.4){const names=['Stop','Vitesse 50','Sens interdit','Travaux'],vals=[[.96,.02,.01,.01],[.34,.27,.22,.17],[.18,.47,.2,.15]][c],g=Math.min(1,(v-1.4)*1.8);
+  names.forEach((n,i)=>{const y=200+i*34;T(n,514,y,'#e2e8f0',13,'left');R(616,y-7,120,14,'#334155',7);R(616,y-7,120*vals[i]*g,14,i==vals.indexOf(Math.max(...vals))?'#22c55e':'#64748b',7);T(Math.round(vals[i]*g*100)+'%',742,y,'#e2e8f0',12,'left');});
+  T('scores d’exemple',638,336,'#64748b',12);}
+ if(v>2.5)tag(['Réponse : Stop','Réponse : incertain','Risque d’erreur !'][c],638,365,['#15803d','#b45309','#b91c1c'][c]);},
+// 5. électrovanne
+(c,v,t)=>{R(0,0,800,420,'#e2e8f0');for(let y=0;y<300;y+=40)for(let x=(y/40%2)*40;x<800;x+=80){X.strokeStyle='#cbd5e1';X.lineWidth=2;X.strokeRect(x,y,80,40);}R(0,330,800,90,'#94a3b8');
+ const leak=c==1?v>.5:c==2?v>.3&&v<2.2:false,shut=c==1&&v>2.6;
+ R(0,190,800,44,G(190,234,'#94a3b8','#475569'));R(0,205,shut?385:800,14,'#38bdf8');
+ for(let k=0;k<14;k++){const x=(k*60+t*(leak?220:90))%800;if(!shut||x<370)R(x,208,22,8,'#e0f2fe',4);}
+ R(350,165,100,94,'#1d4ed8',12);R(375,110,50,58,'#111827',8);O(400,212,26,shut?'#ef4444':'#22c55e');T(shut?'FERMÉE':'OUVERTE',400,275,'#1e293b',15);
+ R(170,180,70,64,'#64748b',10);O(205,212,20,'#fff');L([[205,212],[205+16*Math.cos(leak?-.3:-2),212+16*Math.sin(leak?-.3:-2)]],'#dc2626',3);T('débitmètre',205,262,'#334155',13);
+ L([[205,180],[205,70],[560,70]],'#16a34a',3);L([[400,110],[400,95],[560,95]],'#f59e0b',3);R(560,45,120,70,'#166534',8);R(590,62,56,36,'#9ca3af',3);T('ESP32',618,80,'#111827',14);
+ if(leak&&!shut){for(let k=0;k<22;k++){const u=(t*1.4+k/22)%1;O(620+(k%5-2)*14*u,234+u*110,4,'#0ea5e9',6);}O(620,352,40+20*Math.sin(t),'rgba(14,165,233,.6)',9);R(606,186,28,52,'#7f1d1d',4);}
+ const q=leak&&!shut?18:shut?0:6;R(40,40,150,80,'#0f172a',10);T('Débit (exemple)',115,62,'#94a3b8',13);T(q+' L/min',115,95,q>10?'#f87171':'#4ade80',26);},
+// 6. gaz : cuisine
+(c,v,t)=>{R(0,0,800,420,'#fef3c7');R(0,300,800,120,'#a16207');R(60,220,300,90,'#e5e7eb',6);R(70,230,135,70,'#d1d5db',4);R(215,230,135,70,'#d1d5db',4);R(100,200,200,22,'#374151',4);
+ [150,250].forEach(x=>{O(x,200,30,'#111827',7);});R(175,140,80,55,'#9ca3af',10);
+ const gas=c==0?0:Math.min(1,v/1.2);for(let k=0;k<30;k++){const u=(t*.25+k/30)%1;if(gas)O(170+Math.sin(k*7+t)*60*u+u*220,195-u*150+(k%4)*12,10+u*30,`rgba(132,204,22,${.3*gas*(1-u*.5)})`);}
+ R(420,60,80,70,'#fff',12);O(460,88,20,'#9ca3af');O(460,88,12,'#d97706');T('MQ + ESP32',460,148,'#451a03',13);O(486,72,5,v>.8&&c?(Math.sin(t*10)>0?'#ef4444':'#7f1d1d'):'#22c55e');
+ const val=c==0?180:Math.round(key(v,[190,640,700,710]));R(540,40,230,90,'#0f172a',12);T('Valeur capteur (exemple)',655,62,'#94a3b8',13);T(val,655,97,val>400?'#f87171':'#4ade80',30);
+ if(v>1.4&&c!=0){for(let k=0;k<3;k++){const u=(t+k/3)%1;X.strokeStyle=`rgba(2,132,199,${1-u})`;X.lineWidth=4;X.beginPath();X.arc(460,95,45+u*70,-.6,.6);X.stroke();}}
+ if(c==1&&v>2.3){R(590,165,140,240,'#111827',22);R(598,188,124,194,'#f8fafc',8);[['SMS','Gaz détecté !'],['E-mail','Alerte gaz']].forEach((m,i)=>{R(606,200+i*66,108,56,'#fee2e2',8);T(m[0],660,216+i*66,'#991b1b',13);T(m[1],660,238+i*66,'#111827',12);});}
+ if(c==2&&v>1.6)tag('Wi-Fi coupé : message non envoyé',620,180,'#b91c1c');
+ if(c==0&&v>2)tag('Air normal',620,180,'#15803d');},
+// 7. RFID : porte et lecteur
+(c,v,t)=>{R(0,0,800,420,'#cbd5e1');R(0,350,800,70,'#64748b');const open=c==0?Math.max(0,Math.min(1,v-2.2)):0;
+ R(440,60,180,290,'#1f2937');R(450,70,160,280,G(70,350,'#fde68a','#f59e0b'));R(450,70,160*(1-open*.8),280,'#92400e');O(450+140*(1-open*.8),215,8,'#fbbf24');
+ R(340,170,70,100,'#111827',10);O(375,195,8,v>1.6?(c?'#ef4444':'#22c55e'):'#3b82f6');for(let k=1;k<4;k++){X.strokeStyle='#64748b';X.lineWidth=3;X.beginPath();X.arc(375,235,k*8,-.8,.8);X.stroke();}
+ const x=key(v,[100,300,300,230]);R(x-40,218,80,52,c?'#7c3aed':'#2563eb',8);R(x-30,228,18,14,'#fbbf24',3);T(c?'Visiteur':'Étudiante',x,256,'#fff',13);O(x-42,262,24,'#e0a57d');R(x-190,250,140,34,'#334155',16);
+ if(v>.6&&v<1.6)tag('UID lu',375,150,'#1d4ed8');if(v>1.6)tag(c?'Badge refusé':'Badge autorisé',375,140,c?'#b91c1c':'#15803d');
+ R(645,70,140,150,'#fff',8);R(645,70,140,28,'#15803d',8);T('Excel',715,85,'#fff',14);T('date · heure · état',715,112,'#334155',12);
+ if(v>2.5){T('28/12 12:44',715,140,'#111827',13);T(c?'REFUSÉ':'ACCEPTÉ',715,162,c?'#b91c1c':'#15803d',15);if(c)T('(à prévoir)',715,184,'#64748b',12);}},
+// 8. parking
+(c,v,t)=>{R(0,0,800,420,G(0,200,'#7dd3fc','#e0f2fe'));[60,190,620].forEach((x,i)=>{R(x,70+i*12,110,130,'#94a3b8');for(let k=0;k<6;k++)R(x+12+(k%2)*52,85+i*12+(k/2|0)*36,32,22,'#e0f2fe');});
+ R(0,200,800,220,'#4b5563');X.setLineDash([30,26]);L([[0,370],[800,370]],'#fde047',5);X.setLineDash([]);
+ const car=c==2?null:key(v,c==0?[60,250,520,900]:[60,250,420,420]);
+ const open=c==2?0:Math.max(0,Math.min(1,c==0?Math.min(v-1.2,(2.95-v)*2.5):v-1.2));
+ R(495,215,34,110,'#1f2937',6);O(512,232,8,open>.5?'#22c55e':'#ef4444');R(360,285,26,40,'#0f766e',5);O(373,298,7,'#111827');
+ if(car!==null){const x=car;shadow(x,352,115);R(x-105,285,210,52,'#dc2626',18);R(x-58,246,116,52,'#b91c1c',22);R(x-46,255,44,32,'#bae6fd',6);R(x+6,255,42,32,'#bae6fd',6);[-62,62].forEach(d=>{O(x+d,337,25,'#111827');O(x+d,337,11,'#9ca3af');});R(x+92,297,14,14,'#fef08a',4);}
+ if(c==2){const x=key(v,[120,200,260,320]);O(x,262,17,'#e0a57d');R(x-18,280,36,52,'#2563eb',10);R(x-15,330,11,34,'#111827');R(x+4,330,11,34,'#111827');}
+ X.save();X.translate(512,262);X.rotate(-open*1.35);for(let k=0;k<8;k++)R(k*30,-8,30,16,k%2?'#fff':'#ef4444');X.restore();
+ if(car!==null&&Math.abs(car-373)<110){X.setLineDash([6,6]);L([[373,298],[373,335]],'#22d3ee',4);X.setLineDash([]);tag('Véhicule détecté',373,190,'#0e7490');}
+ tag(open>.5?'Barrière ouverte':'Barrière fermée',640,385,open>.5?'#15803d':'#b91c1c');}
+];
+const P=[{"i": "🤖", "n": "Évitement d’obstacles", "m": "ROS 2 · Gazebo · OpenCV · 2026", "r": "Détection en temps réel à ≈ 33 FPS, évitement en simulation", "chain": ["Caméra", "Détection", "Décision", "Commande"], "cases": [{"n": "Voie libre", "s": [{"t": "La caméra filme devant le robot.", "o": [["🤖", 10, 50]]}, {"t": "OpenCV ne trouve rien dans la zone centrale.", "o": [["🤖", 30, 50]]}, {"t": "Décision : continuer tout droit.", "o": [["🤖", 55, 50]]}, {"t": "Le robot reçoit une vitesse linéaire, sans rotation.", "o": [["🤖", 88, 50]]}]}, {"n": "Obstacle en face", "s": [{"t": "La caméra voit une caisse devant.", "o": [["🤖", 10, 50], ["📦", 60, 50]]}, {"t": "La détection repère une forme au centre de l’image.", "o": [["🤖", 30, 50], ["📦", 60, 50]]}, {"t": "Décision : ralentir et tourner.", "o": [["🤖", 46, 22], ["📦", 60, 50]]}, {"t": "Le robot contourne puis reprend son chemin.", "o": [["🤖", 88, 50], ["📦", 60, 50]]}]}, {"n": "Obstacle à droite", "s": [{"t": "Une caisse apparaît sur la droite du robot.", "o": [["🤖", 10, 50], ["📦", 60, 75]]}, {"t": "La détection la place dans le tiers droit de l’image.", "o": [["🤖", 30, 50], ["📦", 60, 75]]}, {"t": "Décision : se décaler vers la gauche.", "o": [["🤖", 55, 32], ["📦", 60, 75]]}, {"t": "Le robot passe sans toucher la caisse.", "o": [["🤖", 88, 45], ["📦", 60, 75]]}]}], "how": ["Créer dans Gazebo un robot avec une caméra et quelques obstacles.", "Écrire un nœud ROS 2 qui lit les images.", "Avec OpenCV, isoler les obstacles et mesurer leur position (gauche, centre, droite).", "Publier la vitesse sur le topic /cmd_vel.", "Tester plusieurs positions d’obstacles et ajuster les seuils."], "code": "# centre = part de pixels \"obstacle\" au milieu de l'image\ncmd = Twist()\nif centre > 0.20:          # seuil à régler\n    cmd.angular.z = 0.6 if gauche < droite else -0.6\nelse:\n    cmd.linear.x = 0.2\npublisher.publish(cmd)"}, {"i": "🏭", "n": "Robots d’entrepôt", "m": "Unity · C# · 2026", "r": "2 robots, 1 trajet partagé, aucun conflit dans la simulation", "chain": ["Demande", "Réservation", "Passage", "Libération"], "cases": [{"n": "Trajet libre", "s": [{"t": "Le robot A veut emprunter le couloir.", "o": [["🤖", 10, 50], ["🟢", 50, 15]]}, {"t": "Le couloir est libre : A le réserve.", "o": [["🤖", 25, 50], ["🔴", 50, 15]]}, {"t": "A traverse.", "o": [["🤖", 60, 50], ["🔴", 50, 15]]}, {"t": "A sort et libère le couloir.", "o": [["🤖", 90, 50], ["🟢", 50, 15]]}]}, {"n": "Trajet occupé", "s": [{"t": "B demande le couloir pendant que A y est.", "o": [["🤖", 45, 50], ["🚜", 92, 50], ["🔴", 50, 15]]}, {"t": "Refusé : déjà réservé par A. B attend.", "o": [["🤖", 65, 50], ["🚜", 85, 50], ["🔴", 50, 15]]}, {"t": "A termine son passage.", "o": [["🤖", 80, 20], ["🚜", 85, 50], ["🔴", 50, 15]]}, {"t": "Couloir libéré : B le réserve et passe.", "o": [["🤖", 80, 20], ["🚜", 10, 50], ["🟢", 50, 15]]}]}, {"n": "Demande simultanée", "s": [{"t": "A et B arrivent en même temps.", "o": [["🤖", 10, 50], ["🚜", 90, 50], ["🟢", 50, 15]]}, {"t": "Une seule réservation est acceptée : la première traitée (A).", "o": [["🤖", 20, 50], ["🚜", 85, 50], ["🔴", 50, 15]]}, {"t": "A passe, B patiente.", "o": [["🤖", 70, 50], ["🚜", 85, 50], ["🔴", 50, 15]]}, {"t": "A libère, puis B passe.", "o": [["🤖", 80, 20], ["🚜", 15, 50], ["🟢", 50, 15]]}]}], "how": ["Construire l’entrepôt dans Unity : sol, étagères, deux robots.", "Définir des points de passage pour chaque robot.", "Créer un gestionnaire qui sait qui occupe le couloir.", "Avant d’entrer, chaque robot demande la réservation ; sinon il attend.", "Libérer la réservation à la sortie et tester les arrivées simultanées."], "code": "Robot proprietaire = null;\n\npublic bool Reserver(Robot r) {\n    if (proprietaire != null && proprietaire != r) return false;\n    proprietaire = r;\n    return true;\n}\npublic void Liberer(Robot r) {\n    if (proprietaire == r) proprietaire = null;\n}"}, {"i": "😴", "n": "Somnolence au volant", "m": "Python · OpenCV · MediaPipe · Raspberry Pi · PFA 2026", "r": "Fatigue détectée en moins de 2 secondes, avec alerte sonore", "chain": ["Caméra", "Visage", "Yeux et durée", "Alerte"], "cases": [{"n": "Conducteur éveillé", "s": [{"t": "La caméra filme le conducteur.", "o": [["😀", 50, 50]]}, {"t": "MediaPipe place des repères sur le visage.", "o": [["😀", 50, 50], ["🎯", 62, 35]]}, {"t": "Les yeux sont ouverts.", "o": [["😀", 50, 50], ["👀", 80, 50]]}, {"t": "Aucune alerte.", "o": [["😀", 50, 50], ["✅", 80, 50]]}]}, {"n": "Simple clignement", "s": [{"t": "La caméra filme.", "o": [["😀", 50, 50]]}, {"t": "Le visage est suivi.", "o": [["😀", 50, 50], ["🎯", 62, 35]]}, {"t": "Yeux fermés un très court instant : le chronomètre repart à zéro.", "o": [["😌", 50, 50], ["⏱️", 80, 50]]}, {"t": "Pas d’alerte : ce n’est pas de la fatigue.", "o": [["😀", 50, 50], ["✅", 80, 50]]}]}, {"n": "Somnolence", "s": [{"t": "La caméra filme.", "o": [["😀", 50, 50]]}, {"t": "Le visage est suivi.", "o": [["😌", 50, 50], ["🎯", 62, 35]]}, {"t": "Les yeux restent fermés : la durée dépasse le seuil.", "o": [["😴", 50, 50], ["⏱️", 80, 50]]}, {"t": "Alerte sonore déclenchée !", "o": [["😲", 50, 50], ["🚨", 80, 50]]}]}, {"n": "Visage non détecté", "s": [{"t": "Le conducteur tourne la tête.", "o": []}, {"t": "Aucun visage détecté.", "o": []}, {"t": "L’absence du visage dure : le chronomètre avance.", "o": []}, {"t": "Alerte sonore déclenchée !", "o": []}]}, {"n": "Bâillement", "s": [{"t": "La caméra filme le conducteur.", "o": []}, {"t": "MediaPipe place des repères sur le visage et la bouche.", "o": []}, {"t": "La bouche reste grande ouverte : c’est un bâillement.", "o": []}, {"t": "Alerte sonore déclenchée !", "o": []}]}], "how": ["Brancher une caméra au Raspberry Pi.", "Détecter les repères du visage avec MediaPipe.", "Mesurer l’ouverture des yeux et de la bouche.", "Alerter si les yeux restent fermés, en cas de bâillement ou si le visage disparaît trop longtemps.", "Tester avec lunettes, faible lumière et tête tournée."], "code": "if visage is None:\n    signe = \"visage absent\"\nelif ouverture_yeux < SEUIL_YEUX:\n    signe = \"yeux fermés\"\nelif ouverture_bouche > SEUIL_BOUCHE:\n    signe = \"bâillement\"\nelse:\n    signe, debut = None, None\n\nif signe:\n    debut = debut or time.time()\n    if time.time() - debut > 1.5:  # secondes, à calibrer\n        sonner_alerte()"}, {"i": "🚦", "n": "Panneaux de signalisation", "m": "TensorFlow Lite · GTSRB · 2026", "r": "95,67 % d’accuracy, modèle de 0,355 Mo, 43 classes", "chain": ["Image", "Préparation", "Modèle", "Réponse"], "cases": [{"n": "Image nette", "s": [{"t": "Une photo d’un panneau stop arrive.", "o": [["🛑", 20, 50]]}, {"t": "Elle est redimensionnée à la taille attendue.", "o": [["🛑", 40, 50], ["📐", 40, 15]]}, {"t": "Le modèle calcule un score pour chacune des 43 classes.", "o": [["🛑", 40, 50], ["🧠", 65, 50]]}, {"t": "Un score domine : « Stop ».", "o": [["🛑", 20, 50], ["✅", 80, 50]]}]}, {"n": "Image floue", "s": [{"t": "Le panneau est flou ou sombre.", "o": [["🌫️", 20, 50]]}, {"t": "Elle est redimensionnée.", "o": [["🌫️", 40, 50], ["📐", 40, 15]]}, {"t": "Les scores sont proches les uns des autres.", "o": [["🌫️", 40, 50], ["🧠", 65, 50]]}, {"t": "À prévoir : répondre « incertain » sous un seuil.", "o": [["🌫️", 20, 50], ["❓", 80, 50]]}]}, {"n": "Pas un panneau", "s": [{"t": "On envoie une photo de chat.", "o": [["🐱", 20, 50]]}, {"t": "Elle est redimensionnée.", "o": [["🐱", 40, 50], ["📐", 40, 15]]}, {"t": "Le modèle doit quand même répartir ses scores sur les 43 classes.", "o": [["🐱", 40, 50], ["🧠", 65, 50]]}, {"t": "Limite : sans seuil ni détection préalable, il peut se tromper.", "o": [["🐱", 20, 50], ["⚠️", 80, 50]]}]}], "how": ["Télécharger le jeu de données GTSRB.", "Redimensionner et normaliser les images.", "Entraîner un petit réseau de neurones convolutif.", "Mesurer l’accuracy sur des images jamais vues.", "Convertir en TensorFlow Lite et vérifier taille et précision."], "code": "conv = tf.lite.TFLiteConverter.from_keras_model(model)\nconv.optimizations = [tf.lite.Optimize.DEFAULT]\nopen(\"panneaux.tflite\", \"wb\").write(conv.convert())"}, {"i": "💧", "n": "Électrovanne intelligente", "m": "ESP32 · Wokwi · 2026", "r": "Écart anormal détecté et vanne commandée en simulation", "chain": ["Mesure", "Comparaison", "Décision", "Vanne"], "cases": [{"n": "Débit normal", "s": [{"t": "Le système mesure le débit.", "o": [["🚰", 25, 50], ["💧", 50, 60]]}, {"t": "La valeur est proche de l’attendu.", "o": [["🚰", 25, 50], ["📊", 70, 40]]}, {"t": "Rien d’anormal.", "o": [["🚰", 25, 50], ["✅", 70, 40]]}, {"t": "La vanne reste ouverte.", "o": [["🚰", 25, 50], ["💧", 50, 60], ["🔓", 80, 50]]}]}, {"n": "Fuite", "s": [{"t": "Le débit monte brusquement.", "o": [["🚰", 25, 50], ["💦", 50, 60]]}, {"t": "L’écart avec l’attendu dépasse la limite.", "o": [["💦", 50, 60], ["📈", 70, 40]]}, {"t": "Écart anormal confirmé.", "o": [["💦", 50, 60], ["⚠️", 70, 40]]}, {"t": "L’électrovanne se ferme.", "o": [["🚰", 25, 50], ["🔒", 80, 50]]}]}, {"n": "Pic très court", "s": [{"t": "Une variation brève apparaît.", "o": [["🚰", 25, 50], ["💦", 50, 60]]}, {"t": "Un écart est mesuré.", "o": [["💦", 50, 60], ["📈", 70, 40]]}, {"t": "À prévoir : attendre plusieurs mesures avant de couper.", "o": [["🚰", 25, 50], ["⏱️", 70, 40]]}, {"t": "Retour à la normale : la vanne reste ouverte.", "o": [["🚰", 25, 50], ["💧", 50, 60], ["🔓", 80, 50]]}]}], "how": ["Dans Wokwi, placer un ESP32, un potentiomètre (qui simule le débit) et un relais ou une LED (la vanne).", "Lire la valeur à intervalle régulier.", "Comparer à la valeur attendue.", "Couper après plusieurs mesures anormales.", "Tester débit normal, fuite et pic court."], "code": "int debit = analogRead(CAPTEUR);\nif (abs(debit - ATTENDU) > ECART_MAX) compteur++;\nelse compteur = 0;\nif (compteur >= 3) digitalWrite(VANNE, LOW);  // fermer"}, {"i": "🔥", "n": "Détection de gaz", "m": "ESP32 · capteurs MQ · MQTT · 2025", "r": "Alertes e-mail et SMS en cas de seuil dépassé", "chain": ["Capteur", "Seuil", "MQTT", "Alerte"], "cases": [{"n": "Air normal", "s": [{"t": "Le capteur MQ mesure l’air.", "o": [["🌿", 25, 50]]}, {"t": "La valeur est sous le seuil.", "o": [["🌿", 25, 50], ["✅", 50, 35]]}, {"t": "La mesure peut être publiée en MQTT.", "o": [["📡", 55, 50]]}, {"t": "Aucune alerte.", "o": [["🏠", 80, 50], ["😊", 50, 50]]}]}, {"n": "Gaz détecté", "s": [{"t": "La valeur du capteur grimpe.", "o": [["💨", 25, 50]]}, {"t": "Le seuil est dépassé.", "o": [["💨", 25, 50], ["⚠️", 50, 35]]}, {"t": "L’ESP32 publie une alerte en MQTT.", "o": [["💨", 25, 50], ["📡", 55, 50]]}, {"t": "Un e-mail et un SMS partent.", "o": [["📧", 75, 35], ["📱", 75, 70]]}]}, {"n": "Connexion coupée", "s": [{"t": "La valeur grimpe.", "o": [["💨", 25, 50]]}, {"t": "Le seuil est dépassé.", "o": [["💨", 25, 50], ["⚠️", 50, 35]]}, {"t": "Le Wi-Fi ne répond pas.", "o": [["📡", 55, 50], ["❌", 55, 20]]}, {"t": "À prévoir : une alarme locale et un nouvel essai.", "o": [["🔔", 75, 50]]}]}], "how": ["Brancher le capteur MQ à une entrée analogique de l’ESP32 (vérifier la tension).", "Laisser chauffer le capteur et choisir un seuil.", "Connecter le Wi-Fi puis le broker MQTT.", "Relier un service qui envoie e-mail et SMS à la réception de l’alerte.", "Tester aussi la coupure du réseau."], "code": "if (analogRead(MQ_PIN) > SEUIL && !alerteEnvoyee) {\n  digitalWrite(BUZZER, HIGH);\n  client.publish(\"maison/gaz\", \"ALERTE\");\n  alerteEnvoyee = true;\n}"}, {"i": "🪪", "n": "Contrôle d’accès RFID", "m": "RFID · ESP32/Arduino · Excel · 2024", "r": "Accès enregistrés avec date et heure dans Excel", "chain": ["Badge", "Lecture", "Vérification", "Trace"], "cases": [{"n": "Badge autorisé", "s": [{"t": "On présente le badge.", "o": [["🪪", 20, 50], ["🚪", 80, 50]]}, {"t": "Le lecteur lit son identifiant.", "o": [["🪪", 45, 50], ["📶", 55, 30], ["🚪", 80, 50]]}, {"t": "Il figure dans la liste autorisée.", "o": [["✅", 50, 40], ["🚪", 80, 50]]}, {"t": "Accès accordé, date et heure notées.", "o": [["🔓", 80, 50], ["📗", 40, 55]]}]}, {"n": "Badge inconnu", "s": [{"t": "On présente un autre badge.", "o": [["💳", 20, 50], ["🚪", 80, 50]]}, {"t": "Le lecteur lit son identifiant.", "o": [["💳", 45, 50], ["📶", 55, 30], ["🚪", 80, 50]]}, {"t": "Il ne figure pas dans la liste.", "o": [["❌", 50, 40], ["🚪", 80, 50]]}, {"t": "Accès refusé. À prévoir : noter aussi la tentative.", "o": [["🔒", 80, 50], ["📕", 40, 55]]}]}], "how": ["Relier un lecteur RFID à la carte.", "Lire l’identifiant de chaque badge.", "Le comparer à la liste autorisée.", "Envoyer identifiant et résultat vers Excel, avec date et heure.", "Tester badges connus, inconnus et passages répétés."], "code": "bool ok = estAutorise(uid);      // cherche dans la liste\nSerial.print(uid);\nSerial.print(\",\");\nSerial.println(ok ? \"ACCEPTE\" : \"REFUSE\");  // vers Excel"}, {"i": "🅿️", "n": "Barrière de parking", "m": "Arduino Uno", "r": "Ouverture à la détection, fermeture temporisée", "chain": ["Arrivée", "Détection", "Ouverture", "Fermeture"], "cases": [{"n": "Véhicule qui passe", "s": [{"t": "Une voiture approche.", "o": [["🚗", 10, 62], ["🚧", 55, 50]]}, {"t": "Le capteur la détecte.", "o": [["🚗", 35, 62], ["🚧", 55, 50], ["📶", 45, 25]]}, {"t": "La barrière s’ouvre.", "o": [["🚗", 65, 62], ["⬆️", 55, 30]]}, {"t": "Après un délai, elle se referme.", "o": [["🚗", 92, 62], ["🚧", 55, 50]]}]}, {"n": "Véhicule arrêté dessous", "s": [{"t": "Une voiture approche.", "o": [["🚗", 10, 62], ["🚧", 55, 50]]}, {"t": "Elle est détectée.", "o": [["🚗", 35, 62], ["🚧", 55, 50], ["📶", 45, 25]]}, {"t": "La barrière s’ouvre, la voiture s’arrête dessous.", "o": [["🚗", 55, 62], ["⬆️", 55, 30]]}, {"t": "À prévoir : ne pas fermer tant qu’elle est détectée.", "o": [["🚗", 55, 62], ["⬆️", 55, 30], ["⚠️", 75, 30]]}]}, {"n": "Personne en vue", "s": [{"t": "Aucun véhicule.", "o": [["🚧", 55, 50]]}, {"t": "Le capteur ne détecte rien.", "o": [["🚧", 55, 50], ["📶", 45, 25]]}, {"t": "La barrière reste fermée.", "o": [["🚧", 55, 50]]}, {"t": "Le système continue de surveiller.", "o": [["🚧", 55, 50], ["👀", 30, 50]]}]}], "how": ["Choisir un capteur de présence et un servomoteur.", "Mesurer en continu.", "Ouvrir quand un véhicule est détecté.", "Attendre, vérifier que le passage est libre, puis fermer.", "Tester l’arrêt sous la barrière."], "code": "if (vehiculeDetecte()) {\n  barriere.write(90);              // ouvrir\n  do { delay(3000); } while (vehiculeDetecte());\n  barriere.write(0);               // fermer\n}"}];
+const $=id=>document.getElementById(id);
+let p=0,c=0,s=0,timer;
+const el=(tag,text,parent)=>{const e=document.createElement(tag);e.textContent=text;parent.appendChild(e);return e;};
+const stop=()=>{clearInterval(timer);timer=null;$('auto').textContent='▶ Tout jouer';};
+let v=0,last=0;
+X=$('scene').getContext('2d');
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  v+=Math.max(-1.4*dt,Math.min(1.4*dt,s-v));
+  SCENES[p](c,Math.max(0,Math.min(3,v)),now/1000);requestAnimationFrame(frame);}
+function step(){
+  const pr=P[p],st=pr.cases[c].s[s];
+  [...$('chain').children].forEach((li,i)=>li.className=i===s?'now on':i<s?'on':'');
+  $('txt').textContent=`Étape ${s+1}/${pr.cases[c].s.length} : ${st.t}`;
+  $('prev').disabled=s===0;$('next').disabled=s===pr.cases[c].s.length-1;
+}
+function pickCase(i){stop();c=i;s=0;v=0;[...$('cases').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));step();}
+function pick(i){
+  p=i;const pr=P[i];
+  [...$('menu').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  $('name').textContent=pr.i+' '+pr.n;$('meta').textContent=pr.m;$('res').textContent=pr.r;$('code').textContent=pr.code;
+  ['cases','chain','how'].forEach(id=>$(id).textContent='');
+  pr.cases.forEach((k,j)=>el('button',k.n,$('cases')).onclick=()=>pickCase(j));
+  pr.chain.forEach(t=>el('li',t,$('chain')));
+  pr.how.forEach(t=>el('li',t,$('how')));
+  const k=SLUGS[i],u=(window.DEPOTS||{})[k];
+  $('page').href='projets/'+k+'.html';$('gh').hidden=!u;if(u)$('gh').href=u;
+  $('desc').textContent='';
+  DESC[i].forEach((d,j)=>{el('h4',LABELS[j],$('desc'));el('p',d,$('desc'));});
+  pickCase(0);
+}
+P.forEach((pr,i)=>{const b=el('button',pr.i+' '+pr.n,$('menu'));b.type='button';b.onclick=()=>pick(i);});
+$('next').onclick=()=>{stop();s++;step();};
+$('prev').onclick=()=>{stop();s--;step();};
+$('auto').onclick=()=>{if(timer)return stop();s=0;step();$('auto').textContent='⏸ Pause';timer=setInterval(()=>{if(s>=P[p].cases[c].s.length-1)return stop();s++;step();},2200);};
+pick(Math.max(0,SLUGS.indexOf(location.hash.slice(1))));
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
